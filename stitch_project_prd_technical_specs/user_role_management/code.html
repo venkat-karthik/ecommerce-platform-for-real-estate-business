@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User &amp; Role Management | The Concierge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#e6e8ea",
+                        "secondary": "#006c4a",
+                        "primary-container": "#334b78",
+                        "primary-fixed-dim": "#aec7fb",
+                        "primary-fixed": "#d7e2ff",
+                        "on-tertiary-fixed": "#2f1500",
+                        "surface-tint": "#465e8c",
+                        "outline-variant": "#c3c6d4",
+                        "on-primary-fixed": "#001a40",
+                        "outline": "#737783",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "on-primary-container": "#a4bcf0",
+                        "tertiary-container": "#753d00",
+                        "surface-dim": "#d8dadc",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-container": "#00714e",
+                        "on-primary-fixed-variant": "#2e4673",
+                        "on-surface-variant": "#434652",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "surface": "#f7f9fb",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "secondary-container": "#82f5c1",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "primary": "#1a3460",
+                        "on-tertiary-container": "#ffa85e",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdcc3",
+                        "on-secondary-fixed": "#002114",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#aec7fb",
+                        "secondary-fixed-dim": "#68dba9",
+                        "on-surface": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005137",
+                        "background": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary-fixed": "#85f8c4",
+                        "tertiary": "#542a00",
+                        "surface-variant": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e0e3e5",
+                        "error-container": "#ffdad6"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm shadow-blue-900/5">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="user profile picture" class="w-full h-full object-cover" data-alt="close-up portrait of a professional man in a charcoal suit with soft natural studio lighting and a neutral grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIk-UieSGOzKsDFSQxzV92s3JBEC16Pea1gsvj2s7iA-mZi4pDEwbIIHwMF7WDrwytvABf9Rg-5P32jEvMLyva9A4tJ6aoFlaS3HBjGLIYykqhsmaD55cam0EEqZb3B6SLNb5urt5d89JN6KFL93xEE4YZN00Wn7Z3gTUuIOP-7UgWJFGaqdfI4NpLtaTTcRMD4-MjxWoQ7EEkRHUPM0rpJReoUcBdjCOzq8iVM_7q3K-cBJ_VoY4UUNYMG0dPq3VA7apdE9L1qUkI"/>
+</div>
+<h1 class="text-xl font-extrabold tracking-tight text-blue-900 dark:text-blue-100 font-headline">The Concierge</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-500 dark:text-slate-400 font-['Inter'] text-[11px] font-semibold tracking-wide uppercase hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors px-2 py-1 rounded" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 font-['Inter'] text-[11px] font-semibold tracking-wide uppercase hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors px-2 py-1 rounded" href="#">Properties</a>
+<a class="text-slate-500 dark:text-slate-400 font-['Inter'] text-[11px] font-semibold tracking-wide uppercase hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors px-2 py-1 rounded" href="#">Fleet</a>
+<a class="text-blue-900 dark:text-blue-100 font-bold font-['Inter'] text-[11px] tracking-wide uppercase" href="#">Admin</a>
+</nav>
+<button class="material-symbols-outlined text-blue-900 dark:text-blue-200 p-2 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors active:scale-95 duration-200">
+                notifications
+            </button>
+</div>
+<div class="bg-slate-200/15 dark:bg-slate-800/15 h-[1px] w-full"></div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-screen-xl mx-auto min-h-screen">
+<!-- Header Section -->
+<section class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-2">
+<h2 class="text-4xl font-extrabold font-headline text-primary tracking-tight">Identity Governance</h2>
+<p class="text-on-surface-variant max-w-md">Orchestrate access levels and manage the architectural ecosystem of users across all global properties.</p>
+</div>
+<button class="bg-tertiary text-on-tertiary px-6 py-3 rounded-xl font-semibold flex items-center gap-2 shadow-lg shadow-tertiary/10 hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'opsz' 20">person_add</span>
+                Add User
+            </button>
+</section>
+<!-- Bento Grid Management -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Role Distribution Glass Card -->
+<div class="lg:col-span-4 glass-card p-8 rounded-full shadow-sm flex flex-col justify-between border border-outline-variant/15">
+<h3 class="font-headline font-bold text-lg mb-6 text-primary">Role Distribution</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-medium text-sm">Administrators</span>
+</div>
+<span class="font-headline font-extrabold text-primary">04</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-medium text-sm">Portfolio Managers</span>
+</div>
+<span class="font-headline font-extrabold text-primary">12</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-medium text-sm">Field Agents</span>
+</div>
+<span class="font-headline font-extrabold text-primary">48</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-medium text-sm">External Clients</span>
+</div>
+<span class="font-headline font-extrabold text-primary">1.2k</span>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant/10">
+<div class="bg-surface-container-low h-2 w-full rounded-full overflow-hidden flex">
+<div class="bg-primary h-full" style="width: 15%"></div>
+<div class="bg-secondary h-full" style="width: 25%"></div>
+<div class="bg-tertiary h-full" style="width: 40%"></div>
+<div class="bg-outline h-full" style="width: 20%"></div>
+</div>
+</div>
+</div>
+<!-- Main User List (The "Architectural" Table) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-full shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant/10 flex items-center justify-between bg-white">
+<div class="relative w-full max-w-xs">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search identities..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface">
+<th class="px-8 py-4 label-sm font-label text-[10px] uppercase tracking-[0.1em] text-on-surface-variant">Profile Entity</th>
+<th class="px-6 py-4 label-sm font-label text-[10px] uppercase tracking-[0.1em] text-on-surface-variant">Functional Role</th>
+<th class="px-6 py-4 label-sm font-label text-[10px] uppercase tracking-[0.1em] text-on-surface-variant">Status</th>
+<th class="px-6 py-4 label-sm font-label text-[10px] uppercase tracking-[0.1em] text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Admin Row -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<img alt="Agent Avatar" class="w-10 h-10 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="portrait of a mature architect with glasses and a friendly expression, soft natural window lighting, minimal interior background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9FdE37KZ9asAkPVIW9sz2I6xF1aWJmXFgBrrMePsaDACN3Kci_kDrnJ_W9xSFu5bjhp7Yrl7tijywN8t9-FyoVNgM1HYdcnHsL_1dWrKjQr_Cub8ffvopBYKaGOKgU1bo-X0Oeo7nCDHoSE7ULGlVvDDd0z5e0JEqHsO4FEg5GluwF6yvVvR4ku2ILhIi4ZNZyOqZxgEHC-b5wnfSfzQAZPYdUWG3_HrZlSXdU8SA9HhpkyP95qsQNdktZOXtrrvTAARdUQ4Oz5Px"/>
+<div>
+<div class="font-headline font-bold text-primary">Julian Vane</div>
+<div class="text-xs text-on-surface-variant">julian.v@meridian.estate</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-primary">System Administrator</span>
+<span class="text-[10px] text-outline uppercase tracking-wider">Level 5 Clearance</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold">Active</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Manager Row -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<img alt="Agent Avatar" class="w-10 h-10 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="professional woman in her 30s with a confident smile, wearing a designer navy blazer, high-end corporate office background with bokeh" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaGv3DvQQbCxf666fXvOm7-FBFuMMqYoG5l6eeZ7cZftrG5w0E2jUFTm-V6dEXCsSnd4LAckBN8K8YnNIGoTOrrjiEjWFETsNCdjZhnRlA7RMvQ0aguDoWYJ4Kq201NTPlJ4Oj-ANxWatItMBi53_etXCsfGmjOYck-7VYfITKpaUr8mMhwoVcXMUAFkE4KYb1MkIXa5FA2LGSGt2jGJ-X-hRcQ9A7toUUAl8pMZy-37bvoaVCe-MpkZEpqIBdDkXKqKyjqXVG5mkn"/>
+<div>
+<div class="font-headline font-bold text-primary">Elena Rodriguez</div>
+<div class="text-xs text-on-surface-variant">e.rodriguez@meridian.estate</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-primary">Portfolio Manager</span>
+<span class="text-[10px] text-outline uppercase tracking-wider">Central District</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold">Active</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Agent Row -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<img alt="Agent Avatar" class="w-10 h-10 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="young male real estate professional in a tailored linen shirt, standing on a sun-drenched terrace overlooking a modern city" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlekHvGAbq44_jEHA4ZxcuKSNA9kNNAr7rH-4m-7oI-RuibvpHLunGGb7cueEJHvDvNoWwej7kNbYmsQ3dwyyqgV7PqHW0wMAyUEw8QE75xY-Lwjp5NBfvwmUkFxZFkkDBi2oGWohfZy6gfKM7Xdeda8HPJpTiJ6GMUO37QRzvyNGfMIViLN9GtL9u7EGG1XrogwxajY-OtT-Udv9ISb11HKhEt86an069oSsWZ6dw5W8YK30QO29OKd0g9195ZYUzpIp1i3ZuP1_S"/>
+<div>
+<div class="font-headline font-bold text-primary">Marcus Thorne</div>
+<div class="text-xs text-on-surface-variant">m.thorne@meridian.estate</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-primary">Senior Agent</span>
+<span class="text-[10px] text-outline uppercase tracking-wider">Luxury Residential</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-surface-container text-outline text-[11px] font-bold">Away</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Customer Row -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center font-headline font-bold text-primary">SC</div>
+<div>
+<div class="font-headline font-bold text-primary">Sasha Chen</div>
+<div class="text-xs text-on-surface-variant">sasha@private-client.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-primary">Verified Client</span>
+<span class="text-[10px] text-outline uppercase tracking-wider">Global Access</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full bg-error-container text-on-error-container text-[11px] font-bold">Restricted</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 bg-surface-container-low flex items-center justify-between border-t border-outline-variant/10">
+<span class="text-xs text-outline">Displaying 4 of 1,244 identities</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-white shadow-sm hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-white shadow-sm font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-white shadow-sm hover:bg-primary hover:text-white transition-all font-bold text-xs">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-white shadow-sm hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- System Audit Log Section (Asymmetric) -->
+<section class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-4">
+<h3 class="font-headline font-bold text-xl text-primary">Governance Protocols</h3>
+<div class="bg-surface-container-low p-6 rounded-full space-y-4">
+<div class="flex gap-4">
+<div class="bg-primary-fixed p-3 rounded-xl h-fit">
+<span class="material-symbols-outlined text-primary">security</span>
+</div>
+<div>
+<h4 class="font-bold text-sm text-primary">Automated Permission Decay</h4>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">System-wide audit will trigger for users inactive over 90 cycles. Re-authentication via biometric architectural key required.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="bg-secondary-fixed p-3 rounded-xl h-fit">
+<span class="material-symbols-outlined text-secondary">encrypted</span>
+</div>
+<div>
+<h4 class="font-bold text-sm text-primary">End-to-End Asset Encryption</h4>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">All sensitive property documents are locked with agent-specific asymmetric keys.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary p-8 rounded-full flex flex-col justify-between text-white relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/20 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+<div class="relative z-10">
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary-fixed opacity-60">Insight</span>
+<h3 class="text-2xl font-headline font-bold mt-2">Active Engagement</h3>
+<p class="text-primary-fixed text-sm mt-4 leading-relaxed opacity-80">98% of your agents have logged in within the last 24 hours. Engagement is tracking 12% higher than previous quarter.</p>
+</div>
+<div class="relative z-10 mt-8 flex items-end justify-between">
+<div>
+<div class="text-3xl font-headline font-extrabold">+12.4%</div>
+<div class="text-[10px] uppercase tracking-tighter opacity-60">Engagement Growth</div>
+</div>
+<button class="bg-white/10 hover:bg-white/20 transition-colors px-4 py-2 rounded-lg text-xs font-bold backdrop-blur-sm">View Report</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-8 pt-4 bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl shadow-[0_-8px_24px_rgba(25,28,30,0.06)] rounded-t-3xl z-50">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Properties</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">local_taxi</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Fleet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-amber-700 dark:text-amber-400 font-bold scale-110 transition-transform active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">manage_accounts</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Admin</span>
+</a>
+</nav>
+<!-- Background Decorative Elements -->
+<div class="fixed top-0 left-0 -z-10 w-full h-full overflow-hidden pointer-events-none">
+<div class="absolute top-[10%] left-[-5%] w-[40vw] h-[40vw] rounded-full bg-primary-container/5 blur-[120px]"></div>
+<div class="absolute bottom-[10%] right-[-5%] w-[30vw] h-[30vw] rounded-full bg-tertiary-container/5 blur-[100px]"></div>
+</div>
+</body></html>
