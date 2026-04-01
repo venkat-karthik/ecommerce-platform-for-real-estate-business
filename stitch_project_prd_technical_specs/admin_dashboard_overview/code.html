@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Concierge | Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface-variant": "#434652",
+              "on-tertiary-fixed": "#2f1500",
+              "tertiary-fixed": "#ffdcc3",
+              "surface-container": "#eceef0",
+              "inverse-primary": "#aec7fb",
+              "secondary-fixed": "#85f8c4",
+              "on-surface": "#191c1e",
+              "surface-tint": "#465e8c",
+              "tertiary-fixed-dim": "#ffb77d",
+              "on-primary-fixed": "#001a40",
+              "on-error": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-tertiary-fixed-variant": "#6e3900",
+              "on-primary-fixed-variant": "#2e4673",
+              "on-secondary": "#ffffff",
+              "error": "#ba1a1a",
+              "surface-dim": "#d8dadc",
+              "surface-container-highest": "#e0e3e5",
+              "on-tertiary-container": "#ffa85e",
+              "secondary": "#006c4a",
+              "on-primary-container": "#a4bcf0",
+              "inverse-surface": "#2d3133",
+              "surface-container-high": "#e6e8ea",
+              "on-secondary-fixed": "#002114",
+              "on-secondary-fixed-variant": "#005137",
+              "background": "#f7f9fb",
+              "on-tertiary": "#ffffff",
+              "primary": "#1a3460",
+              "primary-fixed": "#d7e2ff",
+              "tertiary": "#542a00",
+              "surface-container-low": "#f2f4f6",
+              "surface-bright": "#f7f9fb",
+              "primary-fixed-dim": "#aec7fb",
+              "surface": "#f7f9fb",
+              "on-background": "#191c1e",
+              "primary-container": "#334b78",
+              "outline-variant": "#c3c6d4",
+              "secondary-fixed-dim": "#68dba9",
+              "surface-variant": "#e0e3e5",
+              "outline": "#737783",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-container": "#753d00",
+              "inverse-on-surface": "#eff1f3",
+              "on-primary": "#ffffff",
+              "secondary-container": "#82f5c1",
+              "error-container": "#ffdad6",
+              "on-secondary-container": "#00714e"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .tonal-shift {
+            transition: background-color 0.3s ease;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            color: #191c1e;
+        }
+        h1, h2, h3, .font-headline {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-24 md:pb-0 md:pl-80">
+<!-- Navigation Drawer (Desktop) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col z-[60] h-full w-80 rounded-r-2xl bg-slate-50 dark:bg-slate-900 shadow-2xl shadow-blue-900/20 hidden md:flex">
+<div class="px-8 py-10">
+<div class="flex items-center gap-3 mb-10">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">domain</span>
+</div>
+<h1 class="text-blue-900 font-black text-xl tracking-tight">The Concierge</h1>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-low mb-8">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="professional headshot of a senior executive in a navy blue suit with a clean office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5p2BhxVIngJ3_186bsRTrYTlrScka6VPXMMSrf6BaJv8gDgnNpS9QNlvM56XND730m-h6diVxu41XhNG-sytvrRstONc2_POIPpQtpuHIk-yUyQQ0X5RSRYbCIHbLJuJ_z8HpODePE-YKffPBaK6WnwVOhfc7Ff1pJFs71yOFDDAFqlmQnoZf6j2MQy1KR9Mrqzxzm8GZImdeWBDF6a_1R63Muku7wxpSoWzESGw_K9J8RVQCaGAYk9lwkUnRf2rUrvLP7y3F3P5-"/>
+</div>
+<div>
+<p class="font-headline font-bold text-blue-900 text-sm">Architectural Concierge</p>
+<p class="text-xs text-slate-500 font-medium">Senior Partner</p>
+</div>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-4 px-6 py-3 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-900 dark:text-blue-100 border-l-4 border-amber-600 font-medium transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-400 px-6 py-3 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Booking History</span>
+</a>
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-400 px-6 py-3 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="settings_remote">settings_remote</span>
+<span>Fleet Management</span>
+</a>
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-400 px-6 py-3 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Commission Structure</span>
+</a>
+<a class="flex items-center gap-4 text-slate-600 dark:text-slate-400 px-6 py-3 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span>Help Center</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto px-8 py-8">
+<div class="p-4 rounded-2xl bg-amber-50 border border-amber-100">
+<p class="text-[10px] font-bold uppercase tracking-widest text-amber-800 mb-1">System Status</p>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<p class="text-sm font-semibold text-blue-900">All Systems Operational</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl md:left-80 md:w-[calc(100%-20rem)] shadow-sm shadow-blue-900/5">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="md:hidden material-symbols-outlined text-blue-900" data-icon="menu">menu</span>
+<h2 class="font-['Manrope'] font-bold text-blue-900 dark:text-blue-100 text-xl tracking-tight">The Concierge</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full gap-3 border border-outline-variant/15">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 text-on-surface" placeholder="Search properties or bookings..." type="text"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-slate-500 hover:bg-slate-100/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close-up of a smiling male professional with short dark hair in high-key studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwmk1pOk0gZqWnkjNhn7Y69W66F7vFAQDhGzq0KQ8f_vRFQK0jlgKQsVtsOIGdeSDsD5-awm7dm9x4SU3eFLBN490yinnOSHcClZu4IfOiVyP2RwxiQVlOUzOdw975EpDNXYbVmSXt6oUUpMHKWrSITjeuqiuhE5pXjrk06qaCz_Q3nO1HlPvLfcj9gdgBrKEaar_-njwUlRJg_AaCIqTKgxotUIbhp9QqYjXlaGELquFwm8jhRXVTbCcL05vCsRF1SoYjF2DJ72sv"/>
+</div>
+</div>
+</div>
+<div class="bg-slate-200/15 dark:bg-slate-800/15 h-[1px] w-full"></div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-6 md:px-10 pb-12 max-w-screen-2xl mx-auto">
+<!-- Welcome Section -->
+<section class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<p class="text-secondary font-semibold text-sm tracking-wide mb-1 uppercase">Admin Overview</p>
+<h3 class="text-4xl font-extrabold text-blue-900 tracking-tight">Estate &amp; Fleet Metrics</h3>
+</div>
+<div class="flex gap-3">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-semibold flex items-center gap-2 shadow-lg shadow-primary/10 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-lg" data-icon="add_home">add_home</span>
+                    Update Properties
+                </button>
+<button class="bg-tertiary text-on-tertiary px-6 py-3 rounded-xl font-semibold flex items-center gap-2 shadow-lg shadow-tertiary/10 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-lg" data-icon="person_add">person_add</span>
+                    Manage Users
+                </button>
+</div>
+</section>
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+<!-- Properties Stats -->
+<div class="md:col-span-2 bg-surface-container-lowest p-8 rounded-3xl shadow-sm border border-outline-variant/10 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-6">
+<div>
+<p class="text-slate-500 font-medium text-sm mb-1 uppercase tracking-tighter">Total Portfolio</p>
+<h4 class="text-5xl font-black text-blue-900">1,284</h4>
+</div>
+<div class="p-3 bg-blue-50 text-blue-700 rounded-2xl">
+<span class="material-symbols-outlined text-3xl" data-icon="real_estate_agent">real_estate_agent</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-6 border-t border-slate-100">
+<div>
+<p class="text-xs text-slate-400 font-bold uppercase mb-1">Active Listings</p>
+<p class="text-xl font-bold text-blue-900">842</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 font-bold uppercase mb-1">Sold This Month</p>
+<p class="text-xl font-bold text-secondary">156</p>
+</div>
+</div>
+</div>
+<!-- Commission Growth -->
+<div class="bg-surface-container-lowest p-8 rounded-3xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<p class="text-slate-500 font-medium text-sm uppercase tracking-tighter">Commissions</p>
+<span class="text-secondary flex items-center text-xs font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                        12.4%
+                    </span>
+</div>
+<h4 class="text-3xl font-black text-blue-900 mb-6">$428.5k</h4>
+<!-- Sparkline Placeholder -->
+<div class="h-16 w-full flex items-end gap-1">
+<div class="flex-1 bg-slate-100 h-1/2 rounded-t-sm"></div>
+<div class="flex-1 bg-slate-100 h-2/3 rounded-t-sm"></div>
+<div class="flex-1 bg-slate-100 h-1/2 rounded-t-sm"></div>
+<div class="flex-1 bg-slate-100 h-3/4 rounded-t-sm"></div>
+<div class="flex-1 bg-blue-200 h-4/5 rounded-t-sm"></div>
+<div class="flex-1 bg-blue-400 h-2/3 rounded-t-sm"></div>
+<div class="flex-1 bg-blue-600 h-full rounded-t-sm"></div>
+</div>
+</div>
+<!-- Fleet Status -->
+<div class="bg-surface-container-lowest p-8 rounded-3xl shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<p class="text-slate-500 font-medium text-sm uppercase tracking-tighter">Fleet Activity</p>
+<div class="p-2 bg-amber-50 text-amber-700 rounded-lg">
+<span class="material-symbols-outlined text-xl" data-icon="local_taxi">local_taxi</span>
+</div>
+</div>
+<h4 class="text-3xl font-black text-blue-900 mb-2">94%</h4>
+<p class="text-xs text-slate-400 font-medium mb-4">Operational Efficiency</p>
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-300"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-400"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-500"></div>
+</div>
+<p class="text-[10px] text-slate-500 font-bold">+12 Pending</p>
+</div>
+</div>
+</div>
+<!-- Secondary Section: Asymmetric Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+<!-- User Roles Table (Editorial Style) -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex justify-between items-center px-2">
+<h5 class="text-xl font-bold text-blue-900">Active Personnel</h5>
+<a class="text-sm font-bold text-primary hover:underline" href="#">View All Directory</a>
+</div>
+<div class="bg-surface-container-low rounded-[2rem] overflow-hidden p-2">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-on-surface-variant">
+<th class="px-6 py-4 font-label text-[11px] font-bold uppercase tracking-widest opacity-60">User Identity</th>
+<th class="px-6 py-4 font-label text-[11px] font-bold uppercase tracking-widest opacity-60">Role / Clearance</th>
+<th class="px-6 py-4 font-label text-[11px] font-bold uppercase tracking-widest opacity-60">Last Session</th>
+<th class="px-6 py-4 font-label text-[11px] font-bold uppercase tracking-widest opacity-60 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="bg-surface-container-lowest rounded-2xl group transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a focused professional man with glasses and creative aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP13xly3VezTNywU9p5JJDmRuT-luuCjDLn-Kq409dpYGKcBr6lRNXlSUBArnkkhGV7RORWqyBugE466VNiH9unVYaB6d8lpbHkzOk7uWz7NM2wVHq3CR76GeJxXEGzLu35WBSwPPWJytBT3BVuSaLA52hTg09ScnZYzvYNUtUpwMnYxA5awjVkuubTxtUwT2j_2L9KcZM8n4pBRHg_iZherRT_zFex-O15O0oLzjIP_7Fa_KkIAqU1Ts8vsV0wxpH2jsg2TTFM3xh"/>
+</div>
+<div>
+<p class="font-bold text-blue-900">Marcus Thorne</p>
+<p class="text-xs text-slate-400">m.thorne@concierge.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-[10px] font-bold uppercase">Senior Broker</span>
+</td>
+<td class="px-6 py-5 text-slate-500 font-medium italic">2 minutes ago</td>
+<td class="px-6 py-5 text-right">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a confident business woman with organized desk background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIMOQlR-gmOywuzJ7aGOJCdjNVZmSKLnVEshySrkQkcWaBUsv_SYX2W_4JQvOTPdWZbrEua27r2isstIDq4k2_h2mo_FRg3F6nvs4_B7MGu8IWU6hl7shzVjP-l0oBFMZc4jBhliOsdzHiCXcANfqdhh4LG9JsYBbg6cRvFbzC0fBST0H-wngfVv7PJDFmW4r32koLIElRZBV1INRbgDq_4aPPX6JMWcrRfJM7dQeYQeDGDT5mtwHoZWtUsWmt2wAbNJY5sW-R3WKp"/>
+</div>
+<div>
+<p class="font-bold text-blue-900">Elena Rodriguez</p>
+<p class="text-xs text-slate-400">e.rodriguez@concierge.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-[10px] font-bold uppercase">Fleet Dispatch</span>
+</td>
+<td class="px-6 py-5 text-slate-500 font-medium italic">1 hour ago</td>
+<td class="px-6 py-5 text-right">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest rounded-2xl group transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="senior gentleman in a modern office environment looking at the camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmyvHugfsTPMpBuMQJX3OKZ7aVYW2qDNOkzgsCBQGOxPoobTTlLO-6XvWuJoL5siuMQkc19cT6HYc8wXweGb631a8FKdb-nbgyF0S7485g_2VziW6d0ddHUtkzCuN29vYxE1oAdkhCKkwrSXaieUJhrxchKJwAPAHNRZVbNCwIV3y3wVrMtsvGCVIyYt2wiRyFj0S2zBCnJMv8KaBW-DmDW-xXczi_9EvIzPWUkKOxkTPi8jKCYmNS3--ZpZenzqBFyNFELSvGC240"/>
+</div>
+<div>
+<p class="font-bold text-blue-900">Jameson Blake</p>
+<p class="text-xs text-slate-400">j.blake@concierge.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase">Admin Admin</span>
+</td>
+<td class="px-6 py-5 text-slate-500 font-medium italic">Active Now</td>
+<td class="px-6 py-5 text-right">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Fleet Real-time Feed -->
+<div class="space-y-6">
+<div class="flex justify-between items-center px-2">
+<h5 class="text-xl font-bold text-blue-900">Live Fleet status</h5>
+<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+</div>
+<div class="bg-primary text-white p-8 rounded-[2.5rem] relative overflow-hidden shadow-2xl shadow-primary/20">
+<div class="relative z-10">
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-200/60 mb-6">Current Bookings</p>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined text-amber-400" data-icon="near_me">near_me</span>
+</div>
+<div>
+<p class="font-bold text-sm">Cab #1280 • En Route</p>
+<p class="text-xs text-blue-200/70">Terminal 4 → Sky Residence</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<p class="font-bold text-sm">Cab #0942 • Completed</p>
+<p class="text-xs text-blue-200/70">Central Hub → Estate Row</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined text-blue-300" data-icon="schedule">schedule</span>
+</div>
+<div>
+<p class="font-bold text-sm">Cab #1105 • Scheduled</p>
+<p class="text-xs text-blue-200/70">Pick up in 14 mins</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-white text-primary font-bold rounded-xl text-sm active:scale-95 transition-transform">
+                            Open Map View
+                        </button>
+</div>
+<!-- Abstract Background Graphic -->
+<div class="absolute -right-10 -bottom-10 w-48 h-48 bg-white/5 rounded-full blur-3xl"></div>
+</div>
+<!-- Small Management Tool -->
+<div class="bg-surface-container-lowest border border-outline-variant/10 p-6 rounded-3xl">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Quick Update</p>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl">
+<span class="text-sm font-semibold text-blue-900">Property #482 Sync</span>
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="sync">sync</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl">
+<span class="text-sm font-semibold text-blue-900">Fleet Maintenance Log</span>
+<span class="material-symbols-outlined text-slate-400 text-lg" data-icon="arrow_forward_ios">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom NavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-8 pt-4 bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl z-50 rounded-t-3xl shadow-[0_-8px_24px_rgba(25,28,30,0.06)]">
+<a class="flex flex-col items-center justify-center text-amber-700 dark:text-amber-400 font-bold scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase">Properties</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="local_taxi">local_taxi</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase">Fleet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase">Earnings</span>
+</a>
+</nav>
+<!-- Map Context Tooltip (Decorative) -->
+<div class="fixed bottom-10 right-10 hidden xl:flex items-center gap-4 bg-white p-4 rounded-2xl shadow-2xl border border-slate-100 z-40">
+<div class="w-16 h-16 rounded-xl overflow-hidden bg-slate-100">
+<img class="w-full h-full object-cover" data-alt="stylized map view of a metropolitan city grid with glowing transportation routes" data-location="Manhattan, New York" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1F4LIfwG47PTaQV0lZu1lyZ131o71Q7_fFN1k8X53GmLql8l80OOj0COUcBvFqQyX0Um4Q9FM9uFg6bRMePegT0HBO0zvh_HmcFG5XINxPXDuO_YvjLdjivv6ZpFkdjBAwInGUhHuYc5fUgJmTUU1tQjZ8FEynUuEIRUZzCP0lv3aHhaG_fXLyjsg0_9j_nLP0qvXMEnRPtbidUb2yEj16v9C--K4qBdtPUWhQwpn2AyHze_aRJQ8pYQVDmE_GTfbB-7N5ph5tVWW"/>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase">Current focus</p>
+<p class="text-sm font-bold text-blue-900">Manhattan Hub</p>
+<p class="text-[10px] text-secondary font-bold">24 Active Transfers</p>
+</div>
+</div>
+</body></html>
