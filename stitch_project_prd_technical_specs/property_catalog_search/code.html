@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Concierge | Property Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#434652",
+                        "on-tertiary-fixed": "#2f1500",
+                        "tertiary-fixed": "#ffdcc3",
+                        "surface-container": "#eceef0",
+                        "inverse-primary": "#aec7fb",
+                        "secondary-fixed": "#85f8c4",
+                        "on-surface": "#191c1e",
+                        "surface-tint": "#465e8c",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "on-primary-fixed": "#001a40",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "on-primary-fixed-variant": "#2e4673",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#ffa85e",
+                        "secondary": "#006c4a",
+                        "on-primary-container": "#a4bcf0",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-fixed": "#002114",
+                        "on-secondary-fixed-variant": "#005137",
+                        "background": "#f7f9fb",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#1a3460",
+                        "primary-fixed": "#d7e2ff",
+                        "tertiary": "#542a00",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed-dim": "#aec7fb",
+                        "surface": "#f7f9fb",
+                        "on-background": "#191c1e",
+                        "primary-container": "#334b78",
+                        "outline-variant": "#c3c6d4",
+                        "secondary-fixed-dim": "#68dba9",
+                        "surface-variant": "#e0e3e5",
+                        "outline": "#737783",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#753d00",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#82f5c1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#00714e"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        h1, h2, h3, .font-architectural {
+            font-family: 'Manrope', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface selection:bg-primary-fixed">
+<!-- TopAppBar Component -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm shadow-blue-900/5">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img alt="user profile picture" data-alt="close-up portrait of a professional woman with a friendly expression in a modern office setting, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvAcG8OOCmuSIgBx7IjjH2Jbhy4Ib_GXGMi4goX09N6WpznHvUE-5y0iRAQqS5YJxD4CAWouKnQb8oUtQpgD7Jj7X1xZDmJz5vrsK9EXnpq-m1h0jbQee08erlXby72a4Op79dxOui5HHOp7TUwyhSNHROK0kLROuNrzo9AKOe8B6XTkmBnsEDa9WJlsM6bf5-KK3p8zRXeB3y5MKfc63B7rTKAXOrOatGoHXhJfqMQWWSFRuElcd12VuC2ldNXwcFnPusPxXa3Kqg"/>
+</div>
+<span class="text-xl font-extrabold tracking-tight text-blue-900 dark:text-blue-100">The Concierge</span>
+</div>
+<!-- Desktop Nav Cluster -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors font-medium" href="#">Dashboard</a>
+<a class="text-blue-900 dark:text-blue-100 font-bold active:scale-95 duration-200" href="#">Properties</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors font-medium" href="#">Fleet</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors font-medium" href="#">Earnings</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-blue-900 dark:text-blue-200 p-2 hover:bg-slate-100/50 rounded-full transition-colors">notifications</button>
+<button class="md:hidden material-symbols-outlined text-blue-900">menu</button>
+</div>
+</div>
+<div class="bg-slate-200/15 dark:bg-slate-800/15 h-[1px] w-full"></div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-screen-xl mx-auto">
+<!-- Hero Section & Filters -->
+<section class="mb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary mb-2">Curated Residences</h1>
+<p class="text-on-surface-variant text-lg max-w-xl">Exceptional living spaces managed with precision and an eye for architectural detail.</p>
+</div>
+<div class="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-on-surface-variant/60">
+<span class="w-8 h-[1px] bg-outline-variant"></span>
+<span>42 Properties Available</span>
+</div>
+</div>
+<!-- Bento Filter Bar -->
+<div class="mt-10 grid grid-cols-1 md:grid-cols-4 gap-4 p-2 bg-surface-container-low rounded-xl">
+<div class="bg-surface-container-lowest p-4 rounded-lg flex flex-col gap-1 shadow-sm">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline">Location</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">location_on</span>
+<select class="bg-transparent border-none p-0 text-sm font-semibold focus:ring-0 w-full text-on-surface">
+<option>All Neighborhoods</option>
+<option>Upper East Side</option>
+<option>Chelsea</option>
+<option>Tribeca</option>
+</select>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg flex flex-col gap-1 shadow-sm">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline">Price Range</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">payments</span>
+<select class="bg-transparent border-none p-0 text-sm font-semibold focus:ring-0 w-full text-on-surface">
+<option>$5,000 - $10,000</option>
+<option>$10,000 - $25,000</option>
+<option>$25,000+</option>
+</select>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg flex flex-col gap-1 shadow-sm">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline">Property Type</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">home_work</span>
+<select class="bg-transparent border-none p-0 text-sm font-semibold focus:ring-0 w-full text-on-surface">
+<option>Penthouse</option>
+<option>Brownstone</option>
+<option>Loft</option>
+</select>
+</div>
+</div>
+<button class="bg-tertiary text-on-tertiary rounded-lg font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-95 shadow-md">
+<span class="material-symbols-outlined">search</span>
+                    Update Search
+                </button>
+</div>
+</section>
+<!-- Property Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+<!-- Card 1 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2">
+<div class="relative h-72 overflow-hidden">
+<img alt="Luxury Penthouse" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="ultra-modern luxury penthouse interior with floor-to-ceiling windows overlooking a city skyline at dusk, warm interior lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfLS3G-Aw4XVevaRs4FWKrUjP5NBigrM4gLnACjEO-tQtt1OpZi-kdhRxXl02RFm53-taGAat1r6ZpkL6QsB3hrrT6EX2VqhHbGQIJ8i3dqogwtZeEpU59CBPvb-oi1A1kU4RkS1YMl97FAtreIsgcoimr3EnqmFIZaTTuCk891lWFicM04v2T6gFNNbts6E5qBiaczqqIzUsmhX89z0H5xqOjCmn3VigvK3q3EMdcM1FzAmJFFL9F7dmySO1kiR-rLGoeRA83xdrb"/>
+<div class="absolute top-4 left-4">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest glass-panel">Available</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-primary">The Obsidian Penthouse</h3>
+<span class="text-primary font-black text-lg">$14,500<span class="text-xs font-normal text-outline">/mo</span></span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant text-sm mb-6">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                        Tribeca, NY
+                    </div>
+<div class="mt-auto">
+<button class="w-full bg-primary text-on-primary py-4 rounded-md font-bold text-sm tracking-wide transition-all hover:bg-primary-container active:scale-95">View Details</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2">
+<div class="relative h-72 overflow-hidden">
+<img alt="The Emerald Loft" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="contemporary minimalist living room with high ceilings, exposed brick walls, and large industrial windows, bright morning sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqwa8u7vlpoVzDgRuH3x8ycyDZTXGvLYBJYNZeWVDv2eMYJ--XTBmnRjhJwhxJEU-ILsjdxTCLvFWCf4FsYf4FV_6VL__6k1MwG-jLq6JTDmA09omYRT6UwZLJpqA6F3qrXXCjOJ8rRdZnnKbjgUgZHSFqqHboM8VWajBuG9IZGLtuwQhxxeozpjJ-gnriLohptywGlFiGdC8U0Wg2cZ8jSSQ9hykHE5_hYuIjhxhU7i1HZbtjCPgjO0cIAVmBMz60Cyi5S1OxnNbo"/>
+<div class="absolute top-4 left-4">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest glass-panel">Available</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-primary">The Emerald Loft</h3>
+<span class="text-primary font-black text-lg">$8,200<span class="text-xs font-normal text-outline">/mo</span></span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant text-sm mb-6">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                        Chelsea, NY
+                    </div>
+<div class="mt-auto">
+<button class="w-full bg-primary text-on-primary py-4 rounded-md font-bold text-sm tracking-wide transition-all hover:bg-primary-container active:scale-95">View Details</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2">
+<div class="relative h-72 overflow-hidden">
+<img alt="Ivy Terrace Townhouse" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="classic red brick townhouse with ivy-covered walls and a black wrought iron gate, soft afternoon shadows on a quiet street" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9eGqs8SwN8Jh5WtBS6cLI4-_1qQVS8Joy-pgmefI-xlhGwtgFsYjTzub7mJTzlMPQmaURsqYr_qDEJESjpa4Puk-k7Rz285Uyeo5TpywuAqBDAUoMNtx8GMf9cCVbhnYATgxKv4JdEAYrwAn1KkvBx9v0oAFV_S_Z1msAYDcO7QE9Y9pTvrPZ_AHHieaTOi3W-sIKaWgg7KwdwgXsHnwj02gqlA7tHWTpAocFMyYt7CR8LKq9AF9FBrxLyUlp-1aYqjbGOdlQkbHL"/>
+<div class="absolute top-4 left-4">
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest glass-panel">Waitlist</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-primary">Ivy Terrace Townhouse</h3>
+<span class="text-primary font-black text-lg">$12,000<span class="text-xs font-normal text-outline">/mo</span></span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant text-sm mb-6">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                        Upper East Side, NY
+                    </div>
+<div class="mt-auto">
+<button class="w-full bg-primary text-on-primary py-4 rounded-md font-bold text-sm tracking-wide transition-all hover:bg-primary-container active:scale-95">View Details</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2">
+<div class="relative h-72 overflow-hidden">
+<img alt="Glass Pavilion" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="sleek modern architecture villa with vast glass walls and a private pool reflecting the blue sky at midday" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbndlYFweJZM0Q9-fYZjCa1s3BXuEmyIqHT__gr--ltgXnF9RgWBp5zOZfznfSaDb2ebYN2mRt3PiTy8diUCSLwsuV-0bUYM_0yYQSjIqrARb414es1vI2-281xD5ezaCm9C_5YXxSLvDG_n6gF3RcLOPeM3oV9uX1lwT6QTQ68DJV1BSeyEPNBmHZp8MNDenT4vXiFBN_Hmdj3TGBNWnJHAexKBW2Jnq_E0AtE-cC9jtup-mAqfDGMyRJ6DC5KFBXd6HKPWM9aV3a"/>
+<div class="absolute top-4 left-4">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest glass-panel">Available</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-primary">Glass Pavilion</h3>
+<span class="text-primary font-black text-lg">$22,000<span class="text-xs font-normal text-outline">/mo</span></span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant text-sm mb-6">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                        Hamptons, NY
+                    </div>
+<div class="mt-auto">
+<button class="w-full bg-primary text-on-primary py-4 rounded-md font-bold text-sm tracking-wide transition-all hover:bg-primary-container active:scale-95">View Details</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Navigation Shell Logic for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-8 pt-4 bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl shadow-[0_-8px_24px_rgba(25,28,30,0.06)] rounded-t-3xl z-50">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-amber-700 dark:text-amber-400 font-bold scale-110 transition-transform active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase">Properties</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">local_taxi</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase">Fleet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase">Earnings</span>
+</a>
+</nav>
+<!-- Floating Action Button - Only for Primary View -->
+<button class="fixed bottom-24 right-6 md:bottom-8 md:right-8 bg-tertiary text-on-tertiary w-14 h-14 md:w-auto md:px-6 rounded-full flex items-center justify-center gap-3 shadow-xl hover:scale-105 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="hidden md:inline font-bold">Talk to Concierge</span>
+</button>
+</body></html>
