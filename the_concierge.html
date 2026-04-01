@@ -23,7 +23,7 @@ h1,h2,h3,.font-headline{font-family:'Manrope',sans-serif}
 .sidebar-link:hover{background:rgba(148,163,184,.2)}.sidebar-link.active-link:hover{background:#dbeafe}
 .sidebar-link.active-link{background:#eff6ff;color:#1e3a8a;border-left:4px solid #b45309;font-weight:600}
 .mob-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#94a3b8;opacity:.7;transition:all .2s;text-decoration:none}
-.mob-nav-item.active-mob{color:#b45309;font-weight:700;transform:scale(1.1);opacity:1}
+.mob-nav-item.active-mob{color:#b45309;font-weight:700;transform:scale(1.1);opacity:1;position:relative}.mob-nav-item.active-mob::after{content:"";position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#b45309}
 </style>
 </head>
 <body class="min-h-screen">
