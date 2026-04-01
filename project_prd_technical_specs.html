@@ -1,0 +1,46 @@
+# Real Estate Management Platform + Cab Booking System - PRD
+
+## 1. Project Overview
+A secure, scalable, enterprise-level platform for real estate companies to manage properties, agents, commissions, and a private cab fleet for property visits.
+
+## 2. Core Modules & Functionality
+
+### 2.1 User & Role Management (RBAC)
+*   **Hierarchical Roles:** Admin > Manager/Senior Agent > Agent/Sales Executive > Customer.
+*   **Authentication:** Secure OAuth2 / JWT with refresh tokens.
+*   **Access Control:** Strict vertical and horizontal privilege escalation prevention. Higher roles can view subordinate data (commissions); lower roles cannot access sensitive financial data of superiors.
+
+### 2.2 Property Management
+*   **CRUD Operations:** Title, location, price, images, description, availability.
+*   **Customer View:** Advanced filtering (price, location, type).
+
+### 2.3 Commission Management
+*   **Linking:** Sales linked to specific agents.
+*   **Structure:** Percentage or fixed commission per sale.
+*   **Visibility:** Managers see team totals; agents see only their own.
+
+### 2.4 Cab Booking System
+*   **Process:** Customer selects property + date/time -> System assigns available driver/vehicle.
+*   **Tracking:** Status (Pending, Confirmed, Completed) and ride history.
+
+### 2.5 Admin Dashboard
+*   **Metrics:** Total properties, sales, active users, fleet status.
+*   **Management:** User/Role configuration, commission rule engine.
+
+## 3. Technical Architecture (Backend Focus)
+*   **Framework:** Spring Boot (Java) with clean layered architecture.
+*   **Database:** PostgreSQL or MySQL.
+*   **Patterns:** DTOs, Services, Repositories, SOLID principles.
+*   **Security:** Input validation, rate limiting, role-based authorization checks.
+
+## 4. API Design (Draft)
+*   `POST /api/auth/login`: Authentication.
+*   `GET /api/properties`: Filtered property list.
+*   `POST /api/bookings`: Create cab booking.
+*   `GET /api/commissions/report`: Hierarchical commission data.
+
+## 5. Database Schema (Entities)
+*   `User`: id, name, email, role_id, manager_id.
+*   `Property`: id, title, price, status, coordinates.
+*   `Commission`: id, sale_id, agent_id, amount.
+*   `CabBooking`: id, customer_id, property_id, driver_id, slot.
