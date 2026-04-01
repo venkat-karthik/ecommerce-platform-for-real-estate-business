@@ -16,8 +16,8 @@ body{font-family:'Inter',sans-serif;background-color:#f7f9fb;color:#191c1e;min-h
 h1,h2,h3,.font-headline{font-family:'Manrope',sans-serif}
 .glass-panel{background:rgba(255,255,255,0.8);backdrop-filter:blur(20px)}
 .glass-card{background:rgba(255,255,255,0.8);backdrop-filter:blur(20px)}
-.page{display:none}
-.page.active{display:block}
+.page{display:none;opacity:0;transition:opacity 0.2s ease}.page.active{opacity:1}
+.page.active{display:block;opacity:1}
 #page-cab.active{display:flex;flex-direction:column}
 .sidebar-link{display:flex;align-items:center;gap:1rem;padding:.75rem 1.5rem;border-radius:.75rem;transition:all .2s;color:#475569;text-decoration:none}
 .sidebar-link:hover{background:rgba(148,163,184,.2)}
