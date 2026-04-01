@@ -20,7 +20,7 @@ h1,h2,h3,.font-headline{font-family:'Manrope',sans-serif}
 .page.active{display:block;opacity:1}
 #page-cab.active{display:flex;flex-direction:column}
 .sidebar-link{display:flex;align-items:center;gap:1rem;padding:.75rem 1.5rem;border-radius:.75rem;transition:all .2s;color:#475569;text-decoration:none}
-.sidebar-link:hover{background:rgba(148,163,184,.2)}
+.sidebar-link:hover{background:rgba(148,163,184,.2)}.sidebar-link.active-link:hover{background:#dbeafe}
 .sidebar-link.active-link{background:#eff6ff;color:#1e3a8a;border-left:4px solid #b45309;font-weight:600}
 .mob-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#94a3b8;opacity:.7;transition:all .2s;text-decoration:none}
 .mob-nav-item.active-mob{color:#b45309;font-weight:700;transform:scale(1.1);opacity:1}
@@ -705,6 +705,8 @@ function go(page, sidebarEl) {
   const tip = document.getElementById('map-tooltip');
   if (tip) { tip.style.display = page === 'dashboard' ? 'flex' : 'none'; }
 
+  const titles={dashboard:'Dashboard',properties:'Properties',detail:'Property Detail',cab:'Fleet Tracking',commissions:'Commissions',users:'User Management'};
+  document.title='The Concierge | '+(titles[page]||page);
   window.scrollTo({top:0,behavior:'smooth'});
   return false;
 }
