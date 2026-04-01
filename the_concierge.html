@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Concierge | Architectural Real Estate Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#434652","tertiary-fixed":"#ffdcc3","surface-container":"#eceef0","inverse-primary":"#aec7fb","secondary-fixed":"#85f8c4","on-surface":"#191c1e","tertiary-fixed-dim":"#ffb77d","on-primary-fixed":"#001a40","on-error":"#ffffff","on-error-container":"#93000a","on-secondary":"#ffffff","error":"#ba1a1a","surface-dim":"#d8dadc","surface-container-highest":"#e0e3e5","on-tertiary-container":"#ffa85e","secondary":"#006c4a","on-primary-container":"#a4bcf0","inverse-surface":"#2d3133","surface-container-high":"#e6e8ea","on-secondary-fixed":"#002114","background":"#f7f9fb","on-tertiary":"#ffffff","primary":"#1a3460","primary-fixed":"#d7e2ff","tertiary":"#542a00","surface-container-low":"#f2f4f6","primary-fixed-dim":"#aec7fb","surface":"#f7f9fb","on-background":"#191c1e","primary-container":"#334b78","outline-variant":"#c3c6d4","secondary-fixed-dim":"#68dba9","surface-variant":"#e0e3e5","outline":"#737783","surface-container-lowest":"#ffffff","tertiary-container":"#753d00","inverse-on-surface":"#eff1f3","on-primary":"#ffffff","secondary-container":"#82f5c1","error-container":"#ffdad6","on-secondary-container":"#00714e"},fontFamily:{headline:["Manrope"],body:["Inter"],label:["Inter"]},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"}}}}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+body{font-family:'Inter',sans-serif;background-color:#f7f9fb;color:#191c1e;min-height:100dvh}
+h1,h2,h3,.font-headline{font-family:'Manrope',sans-serif}
+.glass-panel{background:rgba(255,255,255,0.8);backdrop-filter:blur(20px)}
+.glass-card{background:rgba(255,255,255,0.8);backdrop-filter:blur(20px)}
+.page{display:none}
+.page.active{display:block}
+#page-cab.active{display:flex;flex-direction:column}
+.sidebar-link{display:flex;align-items:center;gap:1rem;padding:.75rem 1.5rem;border-radius:.75rem;transition:all .2s;color:#475569;text-decoration:none}
+.sidebar-link:hover{background:rgba(148,163,184,.2)}
+.sidebar-link.active-link{background:#eff6ff;color:#1e3a8a;border-left:4px solid #b45309;font-weight:600}
+.mob-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#94a3b8;opacity:.7;transition:all .2s;text-decoration:none}
+.mob-nav-item.active-mob{color:#b45309;font-weight:700;transform:scale(1.1);opacity:1}
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-full flex flex-col z-[60] w-80 rounded-r-2xl bg-slate-50 shadow-2xl shadow-blue-900/20 hidden md:flex">
+  <div class="px-8 py-10">
+    <div class="flex items-center gap-3 mb-10">
+      <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white"><span class="material-symbols-outlined">domain</span></div>
+      <h1 class="text-blue-900 font-black text-xl tracking-tight font-headline">The Concierge</h1>
+    </div>
+    <div class="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-low mb-8">
+      <div class="w-12 h-12 rounded-full overflow-hidden bg-slate-200">
+        <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5p2BhxVIngJ3_186bsRTrYTlrScka6VPXMMSrf6BaJv8gDgnNpS9QNlvM56XND730m-h6diVxu41XhNG-sytvrRstONc2_POIPpQtpuHIk-yUyQQ0X5RSRYbCIHbLJuJ_z8HpODePE-YKffPBaK6WnwVOhfc7Ff1pJFs71yOFDDAFqlmQnoZf6j2MQy1KR9Mrqzxzm8GZImdeWBDF6a_1R63Muku7wxpSoWzESGw_K9J8RVQCaGAYk9lwkUnRf2rUrvLP7y3F3P5-" alt="profile"/>
+      </div>
+      <div><p class="font-headline font-bold text-blue-900 text-sm">Architectural Concierge</p><p class="text-xs text-slate-500 font-medium">Senior Partner</p></div>
+    </div>
+    <nav class="space-y-1" id="sidebar-nav">
+      <a class="sidebar-link active-link" href="#" onclick="return go('dashboard',this)"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+      <a class="sidebar-link" href="#" onclick="return go('properties',this)"><span class="material-symbols-outlined">domain</span><span>Properties</span></a>
+      <a class="sidebar-link" href="#" onclick="return go('cab',this)"><span class="material-symbols-outlined">local_taxi</span><span>Fleet Management</span></a>
+      <a class="sidebar-link" href="#" onclick="return go('commissions',this)"><span class="material-symbols-outlined">account_balance_wallet</span><span>Commission Structure</span></a>
+      <a class="sidebar-link" href="#" onclick="return go('users',this)"><span class="material-symbols-outlined">manage_accounts</span><span>User Management</span></a>
+    </nav>
+  </div>
+  <div class="mt-auto px-8 py-8">
+    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-amber-800 mb-1">System Status</p>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span><p class="text-sm font-semibold text-blue-900">All Systems Operational</p></div>
+    </div>
+  </div>
+</aside>
+
+<!-- TOP BAR -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-slate-50/80 backdrop-blur-xl shadow-sm shadow-blue-900/5 md:left-80">
+  <div class="flex justify-between items-center px-6 py-4 max-w-screen-xl mx-auto">
+    <div class="flex items-center gap-4">
+      <button class="md:hidden material-symbols-outlined text-blue-900" onclick="document.getElementById('mob-menu').classList.toggle('hidden')">menu</button>
+      <h2 class="font-headline font-bold text-blue-900 text-xl tracking-tight">The Concierge</h2>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full gap-3 border border-outline-variant/15">
+        <span class="material-symbols-outlined text-slate-400 text-sm">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-sm w-64 text-on-surface" placeholder="Search properties or bookings..." type="text"/>
+      </div>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full text-slate-500 hover:bg-slate-100/50"><span class="material-symbols-outlined">notifications</span></button>
+      <div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden">
+        <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwmk1pOk0gZqWnkjNhn7Y69W66F7vFAQDhGzq0KQ8f_vRFQK0jlgKQsVtsOIGdeSDsD5-awm7dm9x4SU3eFLBN490yinnOSHcClZu4IfOiVyP2RwxiQVlOUzOdw975EpDNXYbVmSXt6oUUpMHKWrSITjeuqiuhE5pXjrk06qaCz_Q3nO1HlPvLfcj9gdgBrKEaar_-njwUlRJg_AaCIqTKgxotUIbhp9QqYjXlaGELquFwm8jhRXVTbCcL05vCsRF1SoYjF2DJ72sv" alt="user"/>
+      </div>
+    </div>
+  </div>
+  <div class="h-px bg-slate-200/50 w-full"></div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mob-menu" class="fixed inset-0 z-[55] bg-black/40 hidden md:hidden" onclick="this.classList.add('hidden')">
+  <div class="w-72 h-full bg-slate-50 shadow-2xl p-8" onclick="event.stopPropagation()">
+    <p class="font-headline font-black text-blue-900 text-lg mb-6">The Concierge</p>
+    <nav class="space-y-1">
+      <a class="sidebar-link" href="#" onclick="go('dashboard',null);document.getElementById('mob-menu').classList.add('hidden')"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+      <a class="sidebar-link" href="#" onclick="go('properties',null);document.getElementById('mob-menu').classList.add('hidden')"><span class="material-symbols-outlined">domain</span><span>Properties</span></a>
+      <a class="sidebar-link" href="#" onclick="go('cab',null);document.getElementById('mob-menu').classList.add('hidden')"><span class="material-symbols-outlined">local_taxi</span><span>Fleet</span></a>
+      <a class="sidebar-link" href="#" onclick="go('commissions',null);document.getElementById('mob-menu').classList.add('hidden')"><span class="material-symbols-outlined">account_balance_wallet</span><span>Commissions</span></a>
+      <a class="sidebar-link" href="#" onclick="go('users',null);document.getElementById('mob-menu').classList.add('hidden')"><span class="material-symbols-outlined">manage_accounts</span><span>User Management</span></a>
+    </nav>
+  </div>
+</div>
+
+<!-- MAIN WRAPPER -->
+<div class="md:pl-80 pb-24 md:pb-0">
+
+<!-- PAGE: DASHBOARD -->
+<main id="page-dashboard" class="page active pt-24 px-6 md:px-10 pb-12 max-w-screen-2xl mx-auto">
+  <section class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div>
+      <p class="text-secondary font-semibold text-sm tracking-wide mb-1 uppercase">Admin Overview</p>
+      <h3 class="text-4xl font-extrabold text-blue-900 tracking-tight font-headline">Estate &amp; Fleet Metrics</h3>
+    </div>
+    <div class="flex gap-3">
+      <button onclick="go('properties',null)" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-semibold flex items-center gap-2 shadow-lg hover:opacity-90 transition-opacity"><span class="material-symbols-outlined text-lg">add_home</span>Update Properties</button>
+      <button onclick="go('users',null)" class="bg-tertiary text-on-tertiary px-6 py-3 rounded-xl font-semibold flex items-center gap-2 shadow-lg hover:opacity-90 transition-opacity"><span class="material-symbols-outlined text-lg">person_add</span>Manage Users</button>
+    </div>
+  </section>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+    <div class="md:col-span-2 bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/10 flex flex-col justify-between">
+      <div class="flex justify-between items-start mb-6">
+        <div><p class="text-slate-500 font-medium text-sm mb-1 uppercase tracking-tighter">Total Portfolio</p><h4 class="text-5xl font-black text-blue-900 font-headline">1,284</h4></div>
+        <div class="p-3 bg-blue-50 text-blue-700 rounded-2xl"><span class="material-symbols-outlined text-3xl">real_estate_agent</span></div>
+      </div>
+      <div class="grid grid-cols-2 gap-4 pt-6 border-t border-slate-100">
+        <div><p class="text-xs text-slate-400 font-bold uppercase mb-1">Active Listings</p><p class="text-xl font-bold text-blue-900">842</p></div>
+        <div><p class="text-xs text-slate-400 font-bold uppercase mb-1">Sold This Month</p><p class="text-xl font-bold text-secondary">156</p></div>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/10">
+      <div class="flex justify-between items-start mb-4">
+        <p class="text-slate-500 font-medium text-sm uppercase tracking-tighter">Commissions</p>
+        <span class="text-secondary flex items-center text-xs font-bold"><span class="material-symbols-outlined text-sm">trending_up</span>12.4%</span>
+      </div>
+      <h4 class="text-3xl font-black text-blue-900 mb-6 font-headline">$428.5k</h4>
+      <div class="h-16 w-full flex items-end gap-1">
+        <div class="flex-1 bg-slate-100 h-1/2 rounded-t-sm"></div><div class="flex-1 bg-slate-100 h-2/3 rounded-t-sm"></div>
+        <div class="flex-1 bg-slate-100 h-1/2 rounded-t-sm"></div><div class="flex-1 bg-slate-100 h-3/4 rounded-t-sm"></div>
+        <div class="flex-1 bg-blue-200 h-4/5 rounded-t-sm"></div><div class="flex-1 bg-blue-400 h-2/3 rounded-t-sm"></div>
+        <div class="flex-1 bg-blue-600 h-full rounded-t-sm"></div>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/10">
+      <div class="flex justify-between items-start mb-4">
+        <p class="text-slate-500 font-medium text-sm uppercase tracking-tighter">Fleet Activity</p>
+        <div class="p-2 bg-amber-50 text-amber-700 rounded-lg"><span class="material-symbols-outlined text-xl">local_taxi</span></div>
+      </div>
+      <h4 class="text-3xl font-black text-blue-900 mb-2 font-headline">94%</h4>
+      <p class="text-xs text-slate-400 font-medium mb-4">Operational Efficiency</p>
+      <div class="flex items-center gap-2">
+        <div class="flex -space-x-2">
+          <div class="w-6 h-6 rounded-full border-2 border-white bg-slate-300"></div>
+          <div class="w-6 h-6 rounded-full border-2 border-white bg-slate-400"></div>
+          <div class="w-6 h-6 rounded-full border-2 border-white bg-slate-500"></div>
+        </div>
+        <p class="text-[10px] text-slate-500 font-bold">+12 Pending</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+    <div class="lg:col-span-2 space-y-6">
+      <div class="flex justify-between items-center px-2">
+        <h5 class="text-xl font-bold text-blue-900 font-headline">Active Personnel</h5>
+        <a class="text-sm font-bold text-primary hover:underline" href="#" onclick="go('users',null)">View All Directory</a>
+      </div>
+      <div class="bg-surface-container-low rounded-[2rem] overflow-hidden p-2">
+        <table class="w-full text-left border-collapse">
+          <thead><tr class="text-on-surface-variant">
+            <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest opacity-60">User Identity</th>
+            <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest opacity-60">Role / Clearance</th>
+            <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest opacity-60">Last Session</th>
+            <th class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest opacity-60 text-right">Action</th>
+          </tr></thead>
+          <tbody class="text-sm">
+            <tr class="bg-surface-container-lowest">
+              <td class="px-6 py-5"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-slate-200 overflow-hidden"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP13xly3VezTNywU9p5JJDmRuT-luuCjDLn-Kq409dpYGKcBr6lRNXlSUBArnkkhGV7RORWqyBugE466VNiH9unVYaB6d8lpbHkzOk7uWz7NM2wVHq3CR76GeJxXEGzLu35WBSwPPWJytBT3BVuSaLA52hTg09ScnZYzvYNUtUpwMnYxA5awjVkuubTxtUwT2j_2L9KcZM8n4pBRHg_iZherRT_zFex-O15O0oLzjIP_7Fa_KkIAqU1Ts8vsV0wxpH2jsg2TTFM3xh" alt=""/></div><div><p class="font-bold text-blue-900">Marcus Thorne</p><p class="text-xs text-slate-400">m.thorne@concierge.com</p></div></div></td>
+              <td class="px-6 py-5"><span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-[10px] font-bold uppercase">Senior Broker</span></td>
+              <td class="px-6 py-5 text-slate-500 font-medium italic">2 minutes ago</td>
+              <td class="px-6 py-5 text-right"><button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 ml-auto"><span class="material-symbols-outlined text-lg">more_vert</span></button></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-5"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-slate-200 overflow-hidden"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIMOQlR-gmOywuzJ7aGOJCdjNVZmSKLnVEshySrkQkcWaBUsv_SYX2W_4JQvOTPdWZbrEua27r2isstIDq4k2_h2mo_FRg3F6nvs4_B7MGu8IWU6hl7shzVjP-l0oBFMZc4jBhliOsdzHiCXcANfqdhh4LG9JsYBbg6cRvFbzC0fBST0H-wngfVv7PJDFmW4r32koLIElRZBV1INRbgDq_4aPPX6JMWcrRfJM7dQeYQeDGDT5mtwHoZWtUsWmt2wAbNJY5sW-R3WKp" alt=""/></div><div><p class="font-bold text-blue-900">Elena Rodriguez</p><p class="text-xs text-slate-400">e.rodriguez@concierge.com</p></div></div></td>
+              <td class="px-6 py-5"><span class="px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-[10px] font-bold uppercase">Fleet Dispatch</span></td>
+              <td class="px-6 py-5 text-slate-500 font-medium italic">1 hour ago</td>
+              <td class="px-6 py-5 text-right"><button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 ml-auto"><span class="material-symbols-outlined text-lg">more_vert</span></button></td>
+            </tr>
+            <tr class="bg-surface-container-lowest">
+              <td class="px-6 py-5"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-slate-200 overflow-hidden"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmyvHugfsTPMpBuMQJX3OKZ7aVYW2qDNOkzgsCBQGOxPoobTTlLO-6XvWuJoL5siuMQkc19cT6HYc8wXweGb631a8FKdb-nbgyF0S7485g_2VziW6d0ddHUtkzCuN29vYxE1oAdkhCKkwrSXaieUJhrxchKJwAPAHNRZVbNCwIV3y3wVrMtsvGCVIyYt2wiRyFj0S2zBCnJMv8KaBW-DmDW-xXczi_9EvIzPWUkKOxkTPi8jKCYmNS3--ZpZenzqBFyNFELSvGC240" alt=""/></div><div><p class="font-bold text-blue-900">Jameson Blake</p><p class="text-xs text-slate-400">j.blake@concierge.com</p></div></div></td>
+              <td class="px-6 py-5"><span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase">Admin Admin</span></td>
+              <td class="px-6 py-5 text-slate-500 font-medium italic">Active Now</td>
+              <td class="px-6 py-5 text-right"><button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 ml-auto"><span class="material-symbols-outlined text-lg">more_vert</span></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="space-y-6">
+      <div class="flex justify-between items-center px-2">
+        <h5 class="text-xl font-bold text-blue-900 font-headline">Live Fleet Status</h5>
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+      </div>
+      <div class="bg-primary text-white p-8 rounded-[2.5rem] relative overflow-hidden shadow-2xl shadow-primary/20">
+        <div class="relative z-10">
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-200/60 mb-6">Current Bookings</p>
+          <div class="space-y-6">
+            <div class="flex gap-4"><div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center"><span class="material-symbols-outlined text-amber-400">near_me</span></div><div><p class="font-bold text-sm">Cab #1280 &bull; En Route</p><p class="text-xs text-blue-200/70">Terminal 4 &rarr; Sky Residence</p></div></div>
+            <div class="flex gap-4"><div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center"><span class="material-symbols-outlined text-green-300">check_circle</span></div><div><p class="font-bold text-sm">Cab #0942 &bull; Completed</p><p class="text-xs text-blue-200/70">Central Hub &rarr; Estate Row</p></div></div>
+            <div class="flex gap-4"><div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center"><span class="material-symbols-outlined text-blue-300">schedule</span></div><div><p class="font-bold text-sm">Cab #1105 &bull; Scheduled</p><p class="text-xs text-blue-200/70">Pick up in 14 mins</p></div></div>
+          </div>
+          <button onclick="go('cab',null)" class="w-full mt-8 py-3 bg-white text-primary font-bold rounded-xl text-sm active:scale-95 transition-transform">Open Map View</button>
+        </div>
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-white/5 rounded-full blur-3xl"></div>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant/10 p-6 rounded-3xl">
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Quick Update</p>
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl"><span class="text-sm font-semibold text-blue-900">Property #482 Sync</span><span class="material-symbols-outlined text-secondary text-lg">sync</span></div>
+          <div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl"><span class="text-sm font-semibold text-blue-900">Fleet Maintenance Log</span><span class="material-symbols-outlined text-slate-400 text-lg">arrow_forward_ios</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- PAGE: PROPERTIES -->
+<main id="page-properties" class="page pt-24 pb-32 px-6 max-w-screen-xl mx-auto">
+  <section class="mb-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary mb-2 font-headline">Curated Residences</h1>
+        <p class="text-on-surface-variant text-lg max-w-xl">Exceptional living spaces managed with precision and an eye for architectural detail.</p>
+      </div>
+      <div class="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-on-surface-variant/60">
+        <span class="w-8 h-px bg-outline-variant"></span><span>42 Properties Available</span>
+      </div>
+    </div>
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-4 gap-4 p-2 bg-surface-container-low rounded-xl">
+      <div class="bg-surface-container-lowest p-4 rounded-lg flex flex-col gap-1 shadow-sm">
+        <label class="text-[10px] font-bold uppercase tracking-widest text-outline">Location</label>
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">location_on</span>
+          <select class="bg-transparent border-none p-0 text-sm font-semibold focus:ring-0 w-full"><option>All Neighborhoods</option><option>Upper East Side</option><option>Chelsea</option><option>Tribeca</option></select>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest p-4 rounded-lg flex flex-col gap-1 shadow-sm">
+        <label class="text-[10px] font-bold uppercase tracking-widest text-outline">Price Range</label>
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">payments</span>
+          <select class="bg-transparent border-none p-0 text-sm font-semibold focus:ring-0 w-full"><option>$5,000 - $10,000</option><option>$10,000 - $25,000</option><option>$25,000+</option></select>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest p-4 rounded-lg flex flex-col gap-1 shadow-sm">
+        <label class="text-[10px] font-bold uppercase tracking-widest text-outline">Property Type</label>
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">home_work</span>
+          <select class="bg-transparent border-none p-0 text-sm font-semibold focus:ring-0 w-full"><option>Penthouse</option><option>Brownstone</option><option>Loft</option></select>
+        </div>
+      </div>
+      <button class="bg-tertiary text-on-tertiary rounded-lg font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 shadow-md py-3"><span class="material-symbols-outlined">search</span>Update Search</button>
+    </div>
+  </section>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+    <div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2 cursor-pointer" onclick="go('detail',null)">
+      <div class="relative h-72 overflow-hidden"><img alt="The Obsidian Penthouse" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfLS3G-Aw4XVevaRs4FWKrUjP5NBigrM4gLnACjEO-tQtt1OpZi-kdhRxXl02RFm53-taGAat1r6ZpkL6QsB3hrrT6EX2VqhHbGQIJ8i3dqogwtZeEpU59CBPvb-oi1A1kU4RkS1YMl97FAtreIsgcoimr3EnqmFIZaTTuCk891lWFicM04v2T6gFNNbts6E5qBiaczqqIzUsmhX89z0H5xqOjCmn3VigvK3q3EMdcM1FzAmJFFL9F7dmySO1kiR-rLGoeRA83xdrb"/>
+        <div class="absolute top-4 left-4"><span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase glass-panel">Available</span></div>
+      </div>
+      <div class="p-6 flex flex-col flex-grow">
+        <div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-primary font-headline">The Obsidian Penthouse</h3><span class="text-primary font-black text-lg font-headline">$14,500<span class="text-xs font-normal text-outline">/mo</span></span></div>
+        <div class="flex items-center gap-1 text-on-surface-variant text-sm mb-6"><span class="material-symbols-outlined text-sm">location_on</span>Tribeca, NY</div>
+        <div class="mt-auto"><button onclick="go('detail',null)" class="w-full bg-primary text-on-primary py-4 rounded-md font-bold text-sm tracking-wide hover:bg-primary-container active:scale-95 transition-all">View Details</button></div>
+      </div>
+    </div>
+    <div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2 cursor-pointer" onclick="go('detail',null)">
+      <div class="relative h-72 overflow-hidden"><img alt="The Emerald Loft" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqwa8u7vlpoVzDgRuH3x8ycyDZTXGvLYBJYNZeWVDv2eMYJ--XTBmnRjhJwhxJEU-ILsjdxTCLvFWCf4FsYf4FV_6VL__6k1MwG-jLq6JTDmA09omYRT6UwZLJpqA6F3qrXXCjOJ8rRdZnnKbjgUgZHSFqqHboM8VWajBuG9IZGLtuwQhxxeozpjJ-gnriLohptywGlFiGdC8U0Wg2cZ8jSSQ9hykHE5_hYuIjhxhU7i1HZbtjCPgjO0cIAVmBMz60Cyi5S1OxnNbo"/>
+        <div class="absolute top-4 left-4"><span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase glass-panel">Available</span></div>
+      </div>
+      <div class="p-6 flex flex-col flex-grow">
+        <div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-primary font-headline">The Emerald Loft</h3><span class="text-primary font-black text-lg font-headline">$8,200<span class="text-xs font-normal text-outline">/mo</span></span></div>
+        <div class="flex items-center gap-1 text-on-surface-variant text-sm mb-6"><span class="material-symbols-outlined text-sm">location_on</span>Chelsea, NY</div>
+        <div class="mt-auto"><button onclick="go('detail',null)" class="w-full bg-primary text-on-primary py-4 rounded-md font-bold text-sm tracking-wide hover:bg-primary-container active:scale-95 transition-all">View Details</button></div>
+      </div>
+    </div>
+    <div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2 cursor-pointer" onclick="go('detail',null)">
+      <div class="relative h-72 overflow-hidden"><img alt="Ivy Terrace Townhouse" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9eGqs8SwN8Jh5WtBS6cLI4-_1qQVS8Joy-pgmefI-xlhGwtgFsYjTzub7mJTzlMPQmaURsqYr_qDEJESjpa4Puk-k7Rz285Uyeo5TpywuAqBDAUoMNtx8GMf9cCVbhnYATgxKv4JdEAYrwAn1KkvBx9v0oAFV_S_Z1msAYDcO7QE9Y9pTvrPZ_AHHieaTOi3W-sIKaWgg7KwdwgXsHnwj02gqlA7tHWTpAocFMyYt7CR8LKq9AF9FBrxLyUlp-1aYqjbGOdlQkbHL"/>
+        <div class="absolute top-4 left-4"><span class="bg-error-container text-on-error-container text-[10px] font-bold px-3 py-1 rounded-full uppercase glass-panel">Waitlist</span></div>
+      </div>
+      <div class="p-6 flex flex-col flex-grow">
+        <div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-primary font-headline">Ivy Terrace Townhouse</h3><span class="text-primary font-black text-lg font-headline">$12,000<span class="text-xs font-normal text-outline">/mo</span></span></div>
+        <div class="flex items-center gap-1 text-on-surface-variant text-sm mb-6"><span class="material-symbols-outlined text-sm">location_on</span>Upper East Side, NY</div>
+        <div class="mt-auto"><button onclick="go('detail',null)" class="w-full bg-primary text-on-primary py-4 rounded-md font-bold text-sm tracking-wide hover:bg-primary-container active:scale-95 transition-all">View Details</button></div>
+      </div>
+    </div>
+    <div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2 cursor-pointer" onclick="go('detail',null)">
+      <div class="relative h-72 overflow-hidden"><img alt="Glass Pavilion" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbndlYFweJZM0Q9-fYZjCa1s3BXuEmyIqHT__gr--ltgXnF9RgWBp5zOZfznfSaDb2ebYN2mRt3PiTy8diUCSLwsuV-0bUYM_0yYQSjIqrARb414es1vI2-281xD5ezaCm9C_5YXxSLvDG_n6gF3RcLOPeM3oV9uX1lwT6QTQ68DJV1BSeyEPNBmHZp8MNDenT4vXiFBN_Hmdj3TGBNWnJHAexKBW2Jnq_E0AtE-cC9jtup-mAqfDGMyRJ6DC5KFBXd6HKPWM9aV3a"/>
+        <div class="absolute top-4 left-4"><span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-3 py-1 rounded-full uppercase glass-panel">Available</span></div>
+      </div>
+      <div class="p-6 flex flex-col flex-grow">
+        <div class="flex justify-between items-start mb-2"><h3 class="text-xl font-bold text-primary font-headline">Glass Pavilion</h3><span class="text-primary font-black text-lg font-headline">$22,000<span class="text-xs font-normal text-outline">/mo</span></span></div>
+        <div class="flex items-center gap-1 text-on-surface-variant text-sm mb-6"><span class="material-symbols-outlined text-sm">location_on</span>Hamptons, NY</div>
+        <div class="mt-auto"><button onclick="go('detail',null)" class="w-full bg-primary text-on-primary py-4 rounded-md font-bold text-sm tracking-wide hover:bg-primary-container active:scale-95 transition-all">View Details</button></div>
+      </div>
+    </div>
+  </div>
+  <button class="fixed bottom-24 right-6 md:bottom-8 md:right-8 bg-tertiary text-on-tertiary w-14 h-14 md:w-auto md:px-6 rounded-full flex items-center justify-center gap-3 shadow-xl hover:scale-105 active:scale-95 transition-all z-40">
+    <span class="material-symbols-outlined">support_agent</span><span class="hidden md:inline font-bold">Talk to Concierge</span>
+  </button>
+</main>
+
+<!-- PAGE: PROPERTY DETAIL -->
+<main id="page-detail" class="page pt-24 pb-32 max-w-screen-xl mx-auto px-6">
+  <div class="mb-6"><button onclick="go('properties',null)" class="flex items-center gap-2 text-primary font-semibold hover:underline"><span class="material-symbols-outlined">arrow_back</span>Back to Properties</button></div>
+  <section class="grid grid-cols-12 gap-6 mb-12">
+    <div class="col-span-12 lg:col-span-8 group relative overflow-hidden rounded-xl h-[500px]">
+      <img alt="Main Property" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFOp7yQAS2epo3byYNmSh82FE4B3F02z-WHUfO2RHOJQtzWo2-IPLLiGNksV2Kh1lgYmB4XLJ7-07nn5nMMq_Rtpee4i-JuE5MNefBiA5bSxZxuASADv5mxcwj59tzl75EEA5dVLJTJvzXDNSC4wLJ1noKyAwY4grN1aKij6YzKMODox0A4Hh4F01nsltcGngGpruWk_1FPR0qCHKhGMndXn_idui_sS398ZSBUWuI-p_UO0oyUhDF8jP7eHLDr-DF65MCapcqm5Ol"/>
+      <div class="absolute top-6 left-6 flex gap-2">
+        <span class="bg-secondary text-on-secondary px-4 py-1.5 rounded-full text-xs font-bold uppercase shadow-lg">New Listing</span>
+        <span class="bg-white/90 backdrop-blur-md text-primary px-4 py-1.5 rounded-full text-xs font-bold uppercase shadow-lg">Featured</span>
+      </div>
+    </div>
+    <div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+      <div class="h-1/2 rounded-xl overflow-hidden group"><img alt="Interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHYYs-I36T-n7_jz6gOVQ3-cDb1EqNv5bG3uQRyD5jk1CKzNdfGXwPWeWAo8JBxpoxKaulAwjXsDUgBkgIARPZMmisWtoFH2ETFGby8n6tpRFeFQ26N2e9dmH4nKPHtdGJGiZ24EwokX063v1kPEjDPYQ__HGkZ84cPrD7d0Odk1kEQ_mDs9YCjwfPLCZ-o3JAz6yYp313Zthj84Q3v_sr5MyQnsJ949bmigdXT5DF3VkVMYbmV9kC86FPul6Z7xhQ-LnqMXJrOqCG"/></div>
+      <div class="h-1/2 rounded-xl overflow-hidden relative group">
+        <img alt="Kitchen" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR_r9ykRZL4wMHcUR_tB63R1thgTgWRL5t4yEIMaB5ZFUM2iQxgI3uwx4P6PKKJfXNNwzvC1fJShNw_pca3GFjlsrBKdoAfz8zdhFADXsW1CdDPWxqTtpnLGDH6t0LAs0L7MNrPsQA-lsKnrN5UOBBN9j5lTRgwds8CcLwdMLAI9eE_FzF3wOcJJsEzPAUNeSG8AIktyYdxSNrejN5xhUiYlFpgs5ndqYSDB9fXdc6LqWjl3TeKEBX2WxP_VBSDUEFzszZ4OlENG4z"/>
+       <div class="h-1/2 rounded-xl overflow-hidden relative group">
+        <img alt="Kitchen" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR_r9ykRZL4wMHcUR_tB63R1thgTgWRL5t4yEIMaB5ZFUM2iQxgI3uwx4P6PKKJfXNNwzvC1fJShNw_pca3GFjlsrBKdoAfspan-8">
+      <div class="flex flex-col gap-2 mb-6">
+        <h2 class="text-4xl font-extrabold text-primary font-headline tracking-tight">The Obsidian Manor</h2>
+        <p class="text-slate-500 flex items-center gap-2"><span class="m       <div class="h-1/2 rounded-xl overflow-hidden relative group">
+        <img alt="Kitchen" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleuserext-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-1">Price</span><span class="text-3xl font-black text-primary font-headline">$8,450,000</span></div>
+        <div><span class="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-1">Commission</span><span class="text-3xl font-black text-secondary font-headline">2.5%</span></div>
+        <div><span class="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-1">Status</span><span class="text-3xl font-black text-amber-700 font-headline">Available</span></div>
+      </div>
+      <h3 class="text-xl font-bold text-primary mb-4 font-headline">Architectural Vision</h3>
+      <p class="text-slate-600 leading-relaxed text-lg">Designed by the renowned Architect S. Vallen, The Obsidian Manor represents the pinnacle of contemporary luxury living. This 8,500 sq. ft. estate seamlessly integrates indoor and outdoor spaces, featuring a breathtaking cantilevered terrace and an automated smart-home ecosystem.</p>
+    </div>
+    <div class="col-span-12 lg:col-span-4">
+      <div class="bg-surface-container-low rounded-2xl p-8 space-y-6">
+        <h3 class="text-sm font-bold uppercase tracking-[0.2em] text-slate-400">Specifications</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col gap-1 hover:bg-surface-container-high transition-all"><span class="material-symbols-outlined text-primary mb-2">square_foot</span><span class="text-xs text-slate-500 uppercase font-semibold">Total Area</span><span class="text-lg font-bold text-primary font-headline">8,500 sq ft</span></div>
+          <div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col gap-1 hover:bg-surface-container-high transition-all"><span class="material-symbols-outlined text-primary mb-2">bed</span><span class="text-xs text-slate-500 uppercase font-semibold">Bedrooms</span><span class="text-lg font-bold text-primary font-headline">6 Ensuite</span></div>
+          <div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col gap-1 hover:bg-surface-container-high transition-all"><span class="material-symbols-outlined text-primary mb-2">bathtub</span><span class="text-xs text-slate-500 uppercase font-semibold">Bathrooms</span><span class="text-lg font-bold text-primary font-headline">7.5 Baths</span></div>
+          <div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col gap-1 hover:bg-surface-container-high transition-all"><span class="material-symbols-outlined text-primary mb-2">directions_car</span><span class="text-xs text-slate-500 uppercase font-semibold">Garage</span><span class="text-lg font-bold text-primary font-headline">4 Cars</span></div>
+        </div>
+        <div class="pt-6">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Location Map</h4>
+          <div class="rounded-xl overflow-hidden h-48 relative shadow-inner">
+            <img alt="Map" class="w-full h-full object-cover grayscale opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaz84x2hwkA_Wh35XANue_r_2rKmagzxtCj2Qk0RBKqMCjnFsDWlHvjH9Bc9JokDzaDW4rcO5jnspkNLxCRSbyknYif18QMzrH3G0y_OjVYVNAIMYFOK3WuXBjXV7CWaOx8WWpcc8V9Wr5spQpS3na5FNUp8tFEWI4xk9DICdGfAbyPJ4CNzl4pMST1WVJjsmzTqjWxHYjfUR_fsx30m1lQF85teOLuG7ufxfk1L24cC_4kn00lFByiGuF8X96m9cCGemvnizFBj4R"/>
+            <div class="absolute inset-0 flex items-center justify-center"><div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center ring-8 ring-primary/20"><span class="material-symbols-outlined">location_on</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="mt-20 border-t border-slate-200 pt-20">
+    <div class="grid grid-cols-12 gap-12 items-start">
+      <div class="col-span-12 lg:col-span-5">
+        <h2 class="text-3xl font-extrabold text-primary font-headline mb-4 tracking-tight">Experience it in person</h2>
+        <p class="text-slate-500 mb-8 text-lg">Schedule a private site visit. Our executive fleet will pick you up and provide a chauffeured experience to the property.</p>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 text-slate-700 font-medium"><div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined">done</span></div>Private Professional Driver</div>
+          <div class="flex items-center gap-4 text-slate-700 font-medium"><div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined">done</span></div>Refreshments &amp; Property Portfolio</div>
+          <div class="flex items-center gap-4 text-slate-700 font-medium"><div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined">done</span></div>Zero Wait Time Guarantee</div>
+        </div>
+      </div>
+      <div class="col-span-12 lg:col-span-7">
+        <div class="bg-surface-container-lowest shadow-2xl shadow-primary/5 rounded-3xl p-10 border border-slate-100">
+          <div class="flex justify-between items-center mb-8">
+            <h3 class="text-xl font-bold text-primary font-headline">Book a Site Visit</h3>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-600"></span><span class="text-[10px] font-bold uppercase tracking-widest text-amber-700">Priority Service</span></div>
+          </div>
+          <form class="grid grid-cols-2 gap-6" onsubmit="bookingConfirm(event)">
+            <div class="col-span-2 md:col-span-1 flex flex-col gap-2">
+              <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Preferred Date</label>
+              <input class="w-full bg-surface-container-low border-0 rounded-xl px-4 py-3 text-primary font-semibold focus:ring-2 focus:ring-primary" type="date" value="2026-04-15"/>
+            </div>
+            <div class="col-span-2 md:col-span-1 flex flex-col gap-2">
+              <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Preferred Time</label>
+              <select class="w-full bg-surface-container-low border-0 rounded-xl px-4 py-3 text-primary font-semibold focus:ring-2 focus:ring-primary"><option>09:00 AM</option><option>11:30 AM</option><option>02:00 PM</option><option>04:30 PM</option></select>
+            </div>
+            <div class="col-span-2 flex flex-col gap-2">
+              <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Pickup Location</label>
+              <input class="w-full bg-surface-container-low border-0 rounded-xl px-4 py-3 text-primary font-semibold focus:ring-2 focus:ring-primary placeholder:text-slate-400" placeholder="Enter full address for chauffeur" type="text"/>
+            </div>
+            <div class="col-span-2 pt-4">
+              <button type="submit" class="w-full bg-tertiary text-on-tertiary font-bold py-4 rounded-xl shadow-lg hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3">Confirm Booking<span class="material-symbols-outlined">chevron_right</span></button>
+              <p class="text-center text-[10px] text-slate-400 mt-4 uppercase tracking-[0.2em]">Confirms instant dispatch of a private concierge vehicle</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PAGE: CAB TRACKING -->
+<main id="page-cab" class="page pt-[72px] pb-[100px] min-h-screen relative">
+  <section class="flex-grow relative h-[442px] md:h-screen w-full overflow-hidden bg-surface-container">
+    <div class="absolute inset-0 z-0">
+      <img class="w-full h-full object-cover opacity-80" style="filter:grayscale(0.5)" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtN_Ek4DTNap9NeyjRSPfaC1r7MYAjKz1t26R-UQkojbggojwVQKp3R4erJz-5RvWsn_2JiZBs_d6jqnDX-tG9C1jDNyszuHo2LQTZXYmeUxjd4TPxJwAlX4ABFj9fAT1nYwih5sQCoKzfEUb6evNs4SwnaFRDXgiCc2zNYvwPw5onnIIC5wky7UaO0GmUoqIj-MMfrApTDWwspnQdxIVzeSI-LYE4kuF4mYwozU6Uf7y9FohPz2WIMlvZT2fw1gRkCay8HfjuBvlo" alt="Map"/>
+      <div class="absolute inset-0 bg-gradient-to-b from-surface/40 to-transparent pointer-events-none"></div>
+    </div>
+    <div class="absolute top-6 left-6 z-10">
+      <div class="flex items-center gap-3 glass-panel px-5 py-3 rounded-full shadow-lg border border-white/20">
+        <span class="flex h-3 w-3 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span><span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span></span>
+        <span class="font-semibold text-sm tracking-wide text-primary">EN ROUTE</span>
+      </div>
+    </div>
+    <div class="absolute top-6 right-6 z-10">
+      <div class="glass-panel p-6 rounded-xl shadow-lg border border-white/20 text-center min-w-[140px]">
+        <p class="text-[10px] uppercase tracking-[0.1em] text-on-surface-variant font-bold mb-1">Estimated Arrival</p>
+        <h2 class="font-headline text-4xl font-extrabold text-primary tracking-tighter">04<span class="text-xl ml-1">MIN</span></h2>
+      </div>
+    </div>
+  </section>
+  <section class="z-20 -mt-12 px-4 md:px-12 w-full max-w-5xl mx-auto flex flex-col gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div class="md:col-span-7 bg-surface-container-lowest p-8 rounded-xl shadow-xl flex flex-col md:flex-row gap-8 items-center border border-outline-variant/10">
+        <div class="relative">
+          <div class="w-24 h-24 rounded-full overflow-hidden ring-4 ring-surface-container">
+            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8ZhHMmZbDFMVu-5ZSP7nxQj5wnC4avvUANL4I0LFfENxJyGdrok7zGiL7bhnTYcw7HOw6FMCh8fKi7HGq_kkBH7_bX5QDJbhpiwRKp_KfcpHr_oJwagMlntL4v331tk8omLz9ICVM4G9_CUMEroBcHqtBBHYG2qVCGu0fGSgmWYogBOPXY3Um93xNEBEsQXYyxNKUbz-gZWH79-2gr4hdzSOVBKqvzHRySDvOHZaz7tMSj5KAitblUonmpDveS8VTS2bft_NBCN5m" alt="Driver"/>
+          </div>
+          <div class="absolute -bottom-2 right-0 bg-secondary px-2 py-1 rounded-md flex items-center gap-1 shadow-sm">
+            <span class="material-symbols-outlined text-[14px] text-white" style="font-variation-settings:'FILL' 1">star</span>
+            <span class="text-white font-bold text-xs">4.9</span>
+          </div>
+        </div>
+        <div class="flex-grow text-center md:text-left">
+          <h3 class="font-headline text-2xl font-bold text-primary mb-1">Marcus Sterling</h3>
+          <p class="text-on-surface-variant flex items-center justify-center md:justify-start gap-2 mb-4"><span class="material-symbols-outlined text-lg">local_taxi</span>Executive Black Sedan &bull; LP-492-X</p>
+          <div class="flex gap-4 justify-center md:justify-start">
+            <button class="bg-tertiary text-on-tertiary px-6 py-3 rounded-md font-semibold flex items-center gap-2 active:scale-95 transition-all shadow-md"><span class="material-symbols-outlined">call</span>Call Driver</button>
+            <button class="bg-surface-container-high text-primary px-6 py-3 rounded-md font-semibold active:scale-95 transition-all border border-outline-variant/10">Message</button>
+          </div>
+        </div>
+      </div>
+      <div class="md:col-span-5 bg-primary p-8 rounded-xl text-on-primary shadow-xl flex flex-col justify-between relative overflow-hidden">
+        <div class="relative z-10">
+          <p class="text-[10px] uppercase tracking-[0.15em] opacity-70 font-bold mb-2">Next Destination</p>
+          <h4 class="font-headline text-xl font-bold mb-4">The Glass Pavilion</h4>
+          <div class="space-y-3">
+            <div class="flex items-start gap-3"><span class="material-symbols-outlined text-amber-300">location_on</span><p class="text-sm opacity-90 leading-relaxed">42 Kensington Garden Mews, London SW7</p></div>
+            <div class="flex items-start gap-3"><span class="material-symbols-outlined text-amber-300">calendar_today</span><p class="text-sm opacity-90">Tour starting at 11:30 AM</p></div>
+          </div>
+        </div>
+        <div class="absolute -right-10 -bottom-10 opacity-10"><span class="material-symbols-outlined text-[180px]">domain</span></div>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row justify-between items-center bg-surface-container-low p-6 rounded-xl gap-4 border border-outline-variant/10">
+      <div class="flex items-center gap-4">
+        <div class="p-3 rounded-full bg-secondary-container/30 text-secondary"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">verified_user</span></div>
+        <div><p class="font-bold text-sm text-primary">Your trip is protected</p><p class="text-xs text-on-surface-variant">Architecture Concierge Guarantee applied.</p></div>
+      </div>
+      <button class="text-error font-semibold text-sm px-6 py-2 hover:bg-error-container/10 transition-colors rounded-md active:scale-95">Cancel Trip</button>
+    </div>
+  </section>
+</main>
+
+<!-- PAGE: COMMISSIONS -->
+<main id="page-commissions" class="page pt-24 pb-32 px-6 max-w-screen-xl mx-auto space-y-10">
+  <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div><p class="text-secondary font-semibold text-sm uppercase tracking-widest mb-2">Senior Partner Access</p><h1 class="text-4xl font-extrabold text-primary tracking-tight font-headline">Commission Overview</h1></div>
+    <div class="flex gap-3">
+      <button class="px-5 py-2.5 rounded-xl bg-surface-container-lowest text-primary font-semibold shadow-sm hover:bg-surface-container-high active:scale-95 transition-all">Download Ledger</button>
+      <button class="px-5 py-2.5 rounded-xl bg-tertiary text-on-tertiary font-semibold shadow-sm hover:opacity-90 active:scale-95 transition-all">View Team Stats</button>
+    </div>
+  </section>
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="md:col-span-1 p-8 rounded-3xl bg-surface-container-lowest flex flex-col justify-between min-h-[220px]">
+      <div><span class="material-symbols-outlined text-primary mb-4 block" style="font-size:32px">account_balance_wallet</span><h3 class="text-on-surface-variant font-medium">Individual Earnings</h3></div>
+      <div><p class="text-4xl font-extrabold text-primary tracking-tighter font-headline">$142,850.00</p><p class="text-secondary flex items-center gap-1 font-semibold text-sm mt-1"><span class="material-symbols-outlined text-sm">trending_up</span>+12.5% this month</p></div>
+    </div>
+    <div class="md:col-span-2 p-8 rounded-3xl bg-primary text-on-primary flex flex-col md:flex-row items-center justify-between gap-8" style="background:linear-gradient(135deg,#1a3460,#334b78)">
+      <div class="space-y-4 text-center md:text-left">
+        <div><h3 class="opacity-80 font-medium">Total Team Commission</h3><p class="text-5xl font-extrabold tracking-tighter text-white mt-1 font-headline">$684,200.00</p></div>
+        <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+          <div class="bg-white/10 px-4 py-2 rounded-lg backdrop-blur-md"><p class="text-xs opacity-70">Active Agents</p><p class="font-bold">12 Representatives</p></div>
+          <div class="bg-white/10 px-4 py-2 rounded-lg backdrop-blur-md"><p class="text-xs opacity-70">Pending Payouts</p><p class="font-bold">$42,150.00</p></div>
+        </div>
+      </div>
+      <div class="hidden lg:flex items-end gap-2 h-32 w-48">
+        <div class="w-8 bg-green-300/40 rounded-t-md" style="height:48px"></div>
+        <div class="w-8 bg-green-300/60 rounded-t-md" style="height:80px"></div>
+        <div class="w-8 bg-green-300/80 rounded-t-md" style="height:112px"></div>
+        <div class="w-8 bg-green-300 rounded-t-md" style="height:96px"></div>
+      </div>
+    </div>
+  </section>
+  <section class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+    <div class="lg:col-span-2 bg-surface-container-low p-8 rounded-3xl flex flex-col gap-6">
+      <div class="flex justify-between items-center">
+        <h3 class="text-xl font-bold text-primary font-headline">Performance Trend</h3>
+        <select class="bg-transparent border-none text-sm font-semibold text-on-surface-variant focus:ring-0"><option>Last 6 Months</option><option>Last Year</option></select>
+      </div>
+      <div class="flex items-end justify-between gap-2 min-h-[200px] px-2">
+        <div class="flex flex-col items-center gap-2 w-full"><div class="bg-primary/20 w-full rounded-t-lg hover:bg-primary/40 cursor-pointer transition-all" style="height:128px"></div><span class="text-[10px] font-bold text-on-surface-variant uppercase">Jan</span></div>
+        <div class="flex flex-col items-center gap-2 w-full"><div class="bg-primary/20 w-full rounded-t-lg hover:bg-primary/40 cursor-pointer transition-all" style="height:96px"></div><span class="text-[10px] font-bold text-on-surface-variant uppercase">Feb</span></div>
+        <div class="flex flex-col items-center gap-2 w-full"><div class="bg-primary/40 w-full rounded-t-lg hover:bg-primary/60 cursor-pointer transition-all" style="height:160px"></div><span class="text-[10px] font-bold text-on-surface-variant uppercase">Mar</span></div>
+        <div class="flex flex-col items-center gap-2 w-full"><div class="bg-primary/30 w-full rounded-t-lg hover:bg-primary/50 cursor-pointer transition-all" style="height:144px"></div><span class="text-[10px] font-bold text-on-surface-variant uppercase">Apr</span></div>
+        <div class="flex flex-col items-center gap-2 w-full"><div class="bg-tertiary w-full rounded-t-lg hover:bg-tertiary/80 cursor-pointer transition-all relative" style="height:192px"><div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-background text-white text-[10px] px-2 py-1 rounded shadow-lg">PEAK</div></div><span class="text-[10px] font-bold text-on-surface-variant uppercase">May</span></div>
+        <div class="flex flex-col items-center gap-2 w-full"><div class="bg-primary/10 w-full rounded-t-lg hover:bg-primary/40 cursor-pointer transition-all" style="height:80px"></div><span class="text-[10px] font-bold text-on-surface-variant uppercase">Jun</span></div>
+      </div>
+      <div class="p-4 bg-surface-container-lowest rounded-xl flex items-center gap-4">
+        <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center"><span class="material-symbols-outlined text-secondary">verified</span></div>
+        <p class="text-sm text-on-surface-variant">Team efficiency increased by <strong>8%</strong> compared to Q1.</p>
+      </div>
+    </div>
+    <div class="lg:col-span-3 bg-surface-container-low p-8 rounded-3xl flex flex-col gap-6">
+      <div class="flex justify-between items-center">
+        <h3 class="text-xl font-bold text-primary font-headline">Recent Sales Ledger</h3>
+        <button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">Filter by Agent<span class="material-symbols-outlined text-sm">filter_list</span></button>
+      </div>
+      <div class="space-y-1">
+        <div class="grid grid-cols-12 px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant opacity-60"><div class="col-span-5">Property &amp; Agent</div><div class="col-span-3 text-right">Sale Price</div><div class="col-span-4 text-right">Commission</div></div>
+        <div class="grid grid-cols-12 items-center px-4 py-4 rounded-xl bg-surface-container-lowest hover:bg-white transition-colors cursor-pointer shadow-sm">
+          <div class="col-span-5 flex items-center gap-4"><div class="w-10 h-10 rounded-lg overflow-hidden shrink-0"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAczxxKjlTdmdLi0UQwt_PAuzL92s5u72zozNvIHena7dU_U0cUkM6uz8yNTh9BFaoXpHjQ-HEoSjBDJcHcEgOfmtRxRUhQM3BMHQWv08GfX6c6LO5ui-A2genkDrUYpOplfVnzFv5bWDN3XmkB-ulpe41AoQYtMF-rG7Pz6qRIFQOQZr8pbHvx6lMj8-qQBkMeDZgvrbh6Rj4O-NJSDkiTcYu_LYpExifoxyiUpl5c23Gd4QrQCyMIO5GD0yQLjUsgM3kprdCueAka" alt=""/></div><div><p class="text-sm font-bold text-primary truncate">Bel-Air Crest Estates</p><p class="text-xs text-on-surface-variant">Agent: Julian Thorne</p></div></div>
+          <div class="col-span-3 text-right"><p class="text-sm font-medium">$4,250,000</p></div>
+          <div class="col-span-4 text-right"><p class="text-sm font-extrabold text-secondary">+$106,250.00</p></div>
+        </div>
+        <div class="grid grid-cols-12 items-center px-4 py-4 rounded-xl hover:bg-white transition-colors cursor-pointer">
+          <div class="col-span-5 flex items-center gap-4"><div class="w-10 h-10 rounded-lg overflow-hidden shrink-0"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDX5uM39MUb-QFADwvnE1Pcfu0ektN__IAftvQQQjWbpUbHXYg1tDzyl1iF9__QO1OedRzq2-zza_zmFx5VdYq_cWvAotQyFgtPO0xUT1i0-Wmcr-taPS8nEbxbLaD1kug4fRP7phBUgDZnY2ByL-XuSVZ9UXQT8mpOarSuq8iktY0bTVNvOKF9Fd-yfJA5WiGqMeU81wRpdH1mAp05G6G8DwjQOoSMwNKrKSdUV8maM1Vw86E6of8MxJvOS_eLzFgSokcjPfP4V2x" alt=""/></div><div><p class="text-sm font-bold text-primary truncate">The Onyx Penthouse</p><p class="text-xs text-on-surface-variant">Agent: Marcus Chen</p></div></div>
+          <div class="col-span-3 text-right"><p class="text-sm font-medium">$1,890,000</p></div>
+          <div class="col-span-4 text-right"><p class="text-sm font-extrabold text-secondary">+$47,250.00</p></div>
+        </div>
+        <div class="grid grid-cols-12 items-center px-4 py-4 rounded-xl bg-surface-container-lowest hover:bg-white transition-colors cursor-pointer shadow-sm">
+          <div class="col-span-5 flex items-center gap-4"><div class="w-10 h-10 rounded-lg overflow-hidden shrink-0"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-S90XOKDRfy2t2veSQfe8KcfbzCevN6ZIO_JkfkPf-gzVCOim7a5Abald5KFKD0YyP0gtM_5D7IbivEE-EAnrwCXQ6ZoaNWQJU6A1cfrw1ZY69hEYPFhLkid7baOcbiGMzWLWGBuxuj106iAIPRreq_-DSHiS1YZm-4A-3uNabQqP_fMVQm2RklCqLv1qXoqW4W6k-lf92xjQT0yWo9d9e4S4ISV3T4LBNiOpnaCyrL-kui98BDvHsBIlaaGl0rOT3g_P-HIGjkGs" alt=""/></div><div><p class="text-sm font-bold text-primary truncate">Lakefront Sanctuary</p><p class="text-xs text-on-surface-variant">Agent: Elena Rodriguez</p></div></div>
+          <div class="col-span-3 text-right"><p class="text-sm font-medium">$3,100,000</p></div>
+          <div class="col-span-4 text-right"><p class="text-sm font-extrabold text-secondary">+$77,500.00</p></div>
+        </div>
+      </div>
+      <button class="w-full py-4 border border-dashed border-outline-variant rounded-xl text-primary font-bold hover:bg-surface-container transition-colors">Load Full Statement</button>
+    </div>
+  </section>
+  <section class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/15">
+    <h3 class="text-2xl font-extrabold text-primary mb-8 font-headline">Agent Performance Ranking</h3>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="flex flex-col items-center text-center space-y-3">
+        <div class="relative"><div class="w-20 h-20 rounded-full border-4 border-tertiary p-1"><img class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiRAcFgOKrl_yY8cOBJKrnDap9_308mFTGisLaFfY8PIyJB5bSGG-MDeoO1ulTYVoV0clpkLLJZ_c0jA9zKZ3HWQhqKC2kgGpKx4OTEKuNoxTaV3KnuVuSHNXy09HcNWIsinLsglTrBgso8qs0I9vQEpUZuqEfQsz8ve8q7ucaEeCGa9z20bKxW0KIzEpqpcN_VPTcJLPvWBkfu9EtiCTzbGLWyqEdwGyWy8hrUsJkrsj7Myr_sTH9lQM3BKGbkwEZ7LYfCdZUSYjX" alt=""/></div><div class="absolute -bottom-1 -right-1 bg-tertiary text-on-tertiary text-[10px] font-black px-2 py-0.5 rounded-full shadow-lg">1st</div></div>
+        <div><p class="font-bold text-primary">Julian Thorne</p><p class="text-xs text-on-surface-variant">Senior Associate</p></div>
+        <div class="w-full bg-surface-container rounded-full h-2"><div class="bg-tertiary h-2 rounded-full" style="width:95%"></div></div>
+        <p class="text-sm font-extrabold text-primary">$166,250</p>
+      </div>
+      <div class="flex flex-col items-center text-center space-y-3">
+        <div class="relative"><div class="w-20 h-20 rounded-full border-4 border-slate-200 p-1"><img class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjb-9iui9fhvO663nRWogAFiRkQ_7RAWcsQBR5FYXVFKeyZYCyK6ebIZjLv1sBWNW9kkdADZMVTE3OlnI01sxPNZ3TsU9aN24dRHDuvkbHkT7S_VJQhfnXNJbVn5VAQkRoI3X-guCULAR1Lj7Ou40gyU3aScEiwUcihVuXwPp9gfhSiv4EWVvQyEGUpLF0k7z7aDfD0h3o6kPONS8FmpEAZILN0gKsg46CN4z6ofYsrA2GPwn2B8Fu94uAKR4WuW0Jo0br_mCNwtyZ" alt=""/></div><div class="absolute -bottom-1 -right-1 bg-slate-400 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-lg">2nd</div></div>
+        <div><p class="font-bold text-primary">Elena Rodriguez</p><p class="text-xs text-on-surface-variant">Regional Partner</p></div>
+        <div class="w-full bg-surface-container rounded-full h-2"><div class="bg-primary-container h-2 rounded-full" style="width:82%"></div></div>
+        <p class="text-sm font-extrabold text-primary">$77,500</p>
+      </div>
+      <div class="flex flex-col items-center text-center space-y-3">
+        <div class="relative"><div class="w-20 h-20 rounded-full border-4 border-slate-200 p-1"><img class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8g0pmfPHVNUJTwLlCNecVwx69Sr-zSAh_9OEMGR8RLWDIGyU3BFKnqpiFzccc5CSxEgvh3jkRyZ48L5IEV1l_4UUSB2AZYC9RPnmTX2N8kqpXzBi5UQOACDooTG_5NK4n9Lo2fSteBS9w5xRPqNz3oe4CO6JylpGvEzdt2TknGsAiLI3mTRBulHXHT1iX9ASoJRbmZZb6VfnASFbDe0VTWAU-CpFxgD7C1bxTYiY-aCu0p1Ob8PIiZLUfAuKD4z3LSdqKpphRHs-4" alt=""/></div><div class="absolute -bottom-1 -right-1 bg-amber-700 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-lg">3rd</div></div>
+        <div><p class="font-bold text-primary">Marcus Chen</p><p class="text-xs text-on-surface-variant">Associate</p></div>
+        <div class="w-full bg-surface-container rounded-full h-2"><div class="bg-primary-container h-2 rounded-full" style="width:70%"></div></div>
+        <p class="text-sm font-extrabold text-primary">$47,250</p>
+      </div>
+      <div class="flex flex-col items-center justify-center border-2 border-dashed border-outline-variant/30 rounded-3xl p-4 group cursor-pointer hover:border-primary transition-colors">
+        <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all"><span class="material-symbols-outlined">person_add</span></div>
+        <p class="mt-2 text-xs font-bold text-on-surface-variant group-hover:text-primary">Expand Team</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PAGE: USER MANAGEMENT -->
+<main id="page-users" class="page pt-24 pb-32 px-6 max-w-screen-xl mx-auto min-h-screen">
+  <section class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div class="space-y-2">
+      <h2 class="text-4xl font-extrabold font-headline text-primary tracking-tight">Identity Governance</h2>
+      <p class="text-on-surface-variant max-w-md">Orchestrate access levels and manage the architectural ecosystem of users across all global properties.</p>
+    </div>
+    <button class="bg-tertiary text-on-tertiary px-6 py-3 rounded-xl font-semibold flex items-center gap-2 shadow-lg hover:opacity-90 active:scale-95 transition-all"><span class="material-symbols-outlined">person_add</span>Add User</button>
+  </section>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="lg:col-span-4 glass-card p-8 rounded-3xl shadow-sm flex flex-col justify-between border border-outline-variant/15">
+      <h3 class="font-headline font-bold text-lg mb-6 text-primary">Role Distribution</h3>
+      <div class="space-y-6">
+        <div class="flex items-center justify-between"><div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="font-medium text-sm">Administrators</span></div><span class="font-headline font-extrabold text-primary">04</span></div>
+        <div class="flex items-center justify-between"><div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-medium text-sm">Portfolio Managers</span></div><span class="font-headline font-extrabold text-primary">12</span></div>
+        <div class="flex items-center justify-between"><div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-medium text-sm">Field Agents</span></div><span class="font-headline font-extrabold text-primary">48</span></div>
+        <div class="flex items-center justify-between"><div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-outline"></span><span class="font-medium text-sm">External Clients</span></div><span class="font-headline font-extrabold text-primary">1.2k</span></div>
+      </div>
+      <div class="mt-8 pt-8 border-t border-outline-variant/10">
+        <div class="bg-surface-container-low h-2 w-full rounded-full overflow-hidden flex">
+          <div class="bg-primary h-full" style="width:15%"></div><div class="bg-secondary h-full" style="width:25%"></div>
+          <div class="bg-tertiary h-full" style="width:40%"></div><div class="bg-outline h-full" style="width:20%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-8 bg-surface-container-lowest rounded-3xl shadow-sm overflow-hidden">
+      <div class="p-6 border-b border-outline-variant/10 flex items-center justify-between bg-white">
+        <div class="relative w-full max-w-xs">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+          <input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search identities..." type="text"/>
+        </div>
+        <button class="p-2 text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined">filter_list</span></button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead><tr class="bg-surface">
+            <th class="px-8 py-4 text-[10px] uppercase tracking-[0.1em] text-on-surface-variant">Profile Entity</th>
+            <th class="px-6 py-4 text-[10px] uppercase tracking-[0.1em] text-on-surface-variant">Functional Role</th>
+            <th class="px-6 py-4 text-[10px] uppercase tracking-[0.1em] text-on-surface-variant">Status</th>
+            <th class="px-6 py-4 text-[10px] uppercase tracking-[0.1em] text-on-surface-variant text-right">Actions</th>
+          </tr></thead>
+          <tbody class="divide-y divide-outline-variant/5">
+            <tr class="hover:bg-surface-container-low transition-colors group">
+              <td class="px-8 py-5"><div class="flex items-center gap-4"><img alt="" class="w-10 h-10 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9FdE37KZ9asAkPVIW9sz2I6xF1aWJmXFgBrrMePsaDACN3Kci_kDrnJ_W9xSFu5bjhp7Yrl7tijywN8t9-FyoVNgM1HYdcnHsL_1dWrKjQr_Cub8ffvopBYKaGOKgU1bo-X0Oeo7nCDHoSE7ULGlVvDDd0z5e0JEqHsO4FEg5GluwF6yvVvR4ku2ILhIi4ZNZyOqZxgEHC-b5wnfSfzQAZPYdUWG3_HrZlSXdU8SA9HhpkyP95qsQNdktZOXtrrvTAARdUQ4Oz5Px"/><div><div class="font-headline font-bold text-primary">Julian Vane</div><div class="text-xs text-on-surface-variant">julian.v@meridian.estate</div></div></div></td>
+              <td class="px-6 py-5"><div><span class="text-sm font-semibold text-primary block">System Administrator</span><span class="text-[10px] text-outline uppercase tracking-wider">Level 5 Clearance</span></div></td>
+              <td class="px-6 py-5"><span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold">Active</span></td>
+              <td class="px-6 py-5 text-right"><button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button></td>
+            </tr>
+            <tr class="hover:bg-surface-container-low transition-colors group">
+              <td class="px-8 py-5"><div class="flex items-center gap-4"><img alt="" class="w-10 h-10 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaGv3DvQQbCxf666fXvOm7-FBFuMMqYoG5l6eeZ7cZftrG5w0E2jUFTm-V6dEXCsSnd4LAckBN8K8YnNIGoTOrrjiEjWFETsNCdjZhnRlA7RMvQ0aguDoWYJ4Kq201NTPlJ4Oj-ANxWatItMBi53_etXCsfGmjOYck-7VYfITKpaUr8mMhwoVcXMUAFkE4KYb1MkIXa5FA2LGSGt2jGJ-X-hRcQ9A7toUUAl8pMZy-37bvoaVCe-MpkZEpqIBdDkXKqKyjqXVG5mkn"/><div><div class="font-headline font-bold text-primary">Elena Rodriguez</div><div class="text-xs text-on-surface-variant">e.rodriguez@meridian.estate</div></div></div></td>
+              <td class="px-6 py-5"><div><span class="text-sm font-semibold text-primary block">Portfolio Manager</span><span class="text-[10px] text-outline uppercase tracking-wider">Central District</span></div></td>
+              <td class="px-6 py-5"><span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold">Active</span></td>
+              <td class="px-6 py-5 text-right"><button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button></td>
+            </tr>
+            <tr class="hover:bg-surface-container-low transition-colors group">
+              <td class="px-8 py-5"><div class="flex items-center gap-4"><img alt="" class="w-10 h-10 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlekHvGAbq44_jEHA4ZxcuKSNA9kNNAr7rH-4m-7oI-RuibvpHLunGGb7cueEJHvDvNoWwej7kNbYmsQ3dwyyqgV7PqHW0wMAyUEw8QE75xY-Lwjp5NBfvwmUkFxZFkkDBi2oGWohfZy6gfKM7Xdeda8HPJpTiJ6GMUO37QRzvyNGfMIViLN9GtL9u7EGG1XrogwxajY-OtT-Udv9ISb11HKhEt86an069oSsWZ6dw5W8YK30QO29OKd0g9195ZYUzpIp1i3ZuP1_S"/><div><div class="font-headline font-bold text-primary">Marcus Thorne</div><div class="text-xs text-on-surface-variant">m.thorne@meridian.estate</div></div></div></td>
+              <td class="px-6 py-5"><div><span class="text-sm font-semibold text-primary block">Senior Agent</span><span class="text-[10px] text-outline uppercase tracking-wider">Luxury Residential</span></div></td>
+              <td class="px-6 py-5"><span class="px-3 py-1 rounded-full bg-surface-container text-outline text-[11px] font-bold">Away</span></td>
+              <td class="px-6 py-5 text-right"><button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button></td>
+            </tr>
+            <tr class="hover:bg-surface-container-low transition-colors group">
+              <td class="px-8 py-5"><div class="flex items-center gap-4"><div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center font-headline font-bold text-primary">SC</div><div><div class="font-headline font-bold text-primary">Sasha Chen</div><div class="text-xs text-on-surface-variant">sasha@private-client.com</div></div></div></td>
+              <td class="px-6 py-5"><div><span class="text-sm font-semibold text-primary block">Verified Client</span><span class="text-[10px] text-outline uppercase tracking-wider">Global Access</span></div></td>
+              <td class="px-6 py-5"><span class="px-3 py-1 rounded-full bg-error-container text-on-error-container text-[11px] font-bold">Restricted</span></td>
+              <td class="px-6 py-5 text-right"><button class="material-symbols-outlined text-outline hover:text-primary transition-colors">more_vert</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="p-6 bg-surface-container-low flex items-center justify-between border-t border-outline-variant/10">
+        <span class="text-xs text-outline">Displaying 4 of 1,244 identities</span>
+        <div class="flex gap-2">
+          <button class="w-8 h-8 flex items-center justify-center rounded-lg bg-white shadow-sm hover:bg-primary hover:text-white transition-all"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+          <button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-white shadow-sm font-bold text-xs">1</button>
+          <button class="w-8 h-8 flex items-center justify-center rounded-lg bg-white shadow-sm hover:bg-primary hover:text-white transition-all font-bold text-xs">2</button>
+          <button class="w-8 h-8 flex items-center justify-center rounded-lg bg-white shadow-sm hover:bg-primary hover:text-white transition-all"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="space-y-4">
+      <h3 class="font-headline font-bold text-xl text-primary">Governance Protocols</h3>
+      <div class="bg-surface-container-low p-6 rounded-3xl space-y-4">
+        <div class="flex gap-4"><div class="bg-primary-fixed p-3 rounded-xl h-fit"><span class="material-symbols-outlined text-primary">security</span></div><div><h4 class="font-bold text-sm text-primary">Automated Permission Decay</h4><p class="text-xs text-on-surface-variant mt-1 leading-relaxed">System-wide audit triggers for users inactive over 90 cycles. Re-authentication via biometric key required.</p></div></div>
+        <div class="flex gap-4"><div class="bg-secondary-fixed p-3 rounded-xl h-fit"><span class="material-symbols-outlined text-secondary">encrypted</span></div><div><h4 class="font-bold text-sm text-primary">End-to-End Asset Encryption</h4><p class="text-xs text-on-surface-variant mt-1 leading-relaxed">All sensitive property documents are locked with agent-specific asymmetric keys.</p></div></div>
+      </div>
+    </div>
+    <div class="bg-primary p-8 rounded-3xl flex flex-col justify-between text-white relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/20 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+      <div class="relative z-10">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-primary-fixed opacity-60">Insight</span>
+        <h3 class="text-2xl font-headline font-bold mt-2">Active Engagement</h3>
+        <p class="text-primary-fixed text-sm mt-4 leading-relaxed opacity-80">98% of your agents have logged in within the last 24 hours. Engagement is tracking 12% higher than previous quarter.</p>
+      </div>
+      <div class="relative z-10 mt-8 flex items-end justify-between">
+        <div><div class="text-3xl font-headline font-extrabold">+12.4%</div><div class="text-[10px] uppercase tracking-tighter opacity-60">Engagement Growth</div></div>
+        <button class="bg-white/10 hover:bg-white/20 transition-colors px-4 py-2 rounded-lg text-xs font-bold backdrop-blur-sm">View Report</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+</div><!-- end main wrapper -->
+
+<!-- MAP TOOLTIP (dashboard only) -->
+<div id="map-tooltip" class="fixed bottom-10 right-10 xl:flex hidden items-center gap-4 bg-white p-4 rounded-2xl shadow-2xl border border-slate-100 z-40">
+  <div class="w-16 h-16 rounded-xl overflow-hidden bg-slate-100"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1F4LIfwG47PTaQV0lZu1lyZ131o71Q7_fFN1k8X53GmLql8l80OOj0COUcBvFqQyX0Um4Q9FM9uFg6bRMePegT0HBO0zvh_HmcFG5XINxPXDuO_YvjLdjivv6ZpFkdjBAwInGUhHuYc5fUgJmTUU1tQjZ8FEynUuEIRUZzCP0lv3aHhaG_fXLyjsg0_9j_nLP0qvXMEnRPtbidUb2yEj16v9C--K4qBdtPUWhQwpn2AyHze_aRJQ8pYQVDmE_GTfbB-7N5ph5tVWW" alt="map"/></div>
+  <div><p class="text-xs font-bold text-slate-400 uppercase">Current focus</p><p class="text-sm font-bold text-blue-900">Manhattan Hub</p><p class="text-[10px] text-secondary font-bold">24 Active Transfers</p></div>
+</div>
+
+<!-- BOOKING TOAST -->
+<div id="toast" class="fixed top-24 right-6 z-[100] hidden">
+  <div class="bg-secondary text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 max-w-sm">
+    <span class="material-symbols-outlined text-2xl" style="font-variation-settings:'FILL' 1">check_circle</span>
+    <div><p class="font-bold">Booking Confirmed!</p><p class="text-sm opacity-80">Your chauffeur has been dispatched.</p></div>
+    <button onclick="document.getElementById('toast').classList.add('hidden')" class="ml-2 opacity-70 hover:opacity-100"><span class="material-symbols-outlined text-sm">close</span></button>
+  </div>
+</div>
+
+<!-- BOTTOM NAV (mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-8 pt-4 bg-white/90 backdrop-blur-2xl z-50 rounded-t-3xl shadow-[0_-8px_24px_rgba(25,28,30,0.06)]">
+  <a id="mn-dashboard" class="mob-nav-item active-mob" href="#" onclick="go('dashboard',null)"><span class="material-symbols-outlined">dashboard</span><span class="text-[11px] font-semibold tracking-wide uppercase mt-1">Dashboard</span></a>
+  <a id="mn-properties" class="mob-nav-item" href="#" onclick="go('properties',null)"><span class="material-symbols-outlined">domain</span><span class="text-[11px] font-semibold tracking-wide uppercase mt-1">Properties</span></a>
+  <a id="mn-cab" class="mob-nav-item" href="#" onclick="go('cab',null)"><span class="material-symbols-outlined">local_taxi</span><span class="text-[11px] font-semibold tracking-wide uppercase mt-1">Fleet</span></a>
+  <a id="mn-commissions" class="mob-nav-item" href="#" onclick="go('commissions',null)"><span class="material-symbols-outlined">payments</span><span class="text-[11px] font-semibold tracking-wide uppercase mt-1">Earnings</span></a>
+  <a id="mn-users" class="mob-nav-item" href="#" onclick="go('users',null)"><span class="material-symbols-outlined">manage_accounts</span><span class="text-[11px] font-semibold tracking-wide uppercase mt-1">Admin</span></a>
+</nav>
+
+<script>
+const PAGES = ['dashboard','properties','detail','cab','commissions','users'];
+const MOB_NAV_MAP = {dashboard:'mn-dashboard',properties:'mn-properties',detail:'mn-properties',cab:'mn-cab',commissions:'mn-commissions',users:'mn-users'};
+const SIDEBAR_MAP = {dashboard:0,properties:1,detail:1,cab:2,commissions:3,users:4};
+
+function go(page, sidebarEl) {
+  PAGES.forEach(p => {
+    const el = document.getElementById('page-'+p);
+    if (el) el.classList.remove('active');
+  });
+  const target = document.getElementById('page-'+page);
+  if (target) target.classList.add('active');
+
+  // sidebar
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active-link'));
+  const idx = SIDEBAR_MAP[page];
+  const links = document.querySelectorAll('#sidebar-nav .sidebar-link');
+  if (links[idx]) links[idx].classList.add('active-link');
+
+  // mobile nav
+  document.querySelectorAll('.mob-nav-item').forEach(l => l.classList.remove('active-mob'));
+  const mobId = MOB_NAV_MAP[page];
+  if (mobId) document.getElementById(mobId).classList.add('active-mob');
+
+  // map tooltip
+  const tip = document.getElementById('map-tooltip');
+  if (tip) tip.style.display = page === 'dashboard' ? '' : 'none';
+
+  window.scrollTo({top:0,behavior:'smooth'});
+  return false;
+}
+
+function bookingConfirm(e) {
+  e.preventDefault();
+  const t = document.getElementById('toast');
+  t.classList.remove('hidden');
+  setTimeout(() => { t.classList.add('hidden'); go('cab',null); }, 2500);
+}
+</script>
+</body>
+</html>
