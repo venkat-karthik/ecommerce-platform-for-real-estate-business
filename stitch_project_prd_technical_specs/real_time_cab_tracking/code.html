@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Concierge - Real-time Cab Tracking</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#e6e8ea",
+              "secondary": "#006c4a",
+              "primary-container": "#334b78",
+              "primary-fixed-dim": "#aec7fb",
+              "primary-fixed": "#d7e2ff",
+              "on-tertiary-fixed": "#2f1500",
+              "surface-tint": "#465e8c",
+              "outline-variant": "#c3c6d4",
+              "on-primary-fixed": "#001a40",
+              "outline": "#737783",
+              "on-tertiary-fixed-variant": "#6e3900",
+              "on-primary-container": "#a4bcf0",
+              "tertiary-container": "#753d00",
+              "surface-dim": "#d8dadc",
+              "surface-bright": "#f7f9fb",
+              "on-secondary-container": "#00714e",
+              "on-primary-fixed-variant": "#2e4673",
+              "on-surface-variant": "#434652",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#eceef0",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#2d3133",
+              "surface": "#f7f9fb",
+              "on-background": "#191c1e",
+              "tertiary-fixed-dim": "#ffb77d",
+              "secondary-container": "#82f5c1",
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#eff1f3",
+              "primary": "#1a3460",
+              "on-tertiary-container": "#ffa85e",
+              "error": "#ba1a1a",
+              "tertiary-fixed": "#ffdcc3",
+              "on-secondary-fixed": "#002114",
+              "on-error": "#ffffff",
+              "inverse-primary": "#aec7fb",
+              "secondary-fixed-dim": "#68dba9",
+              "on-surface": "#191c1e",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#005137",
+              "background": "#f7f9fb",
+              "surface-container-low": "#f2f4f6",
+              "secondary-fixed": "#85f8c4",
+              "tertiary": "#542a00",
+              "surface-variant": "#e0e3e5",
+              "on-error-container": "#93000a",
+              "surface-container-highest": "#e0e3e5",
+              "error-container": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .custom-map-shadow {
+            box-shadow: inset 0 0 100px rgba(26, 52, 96, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm shadow-blue-900/5">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a high-end property concierge in a sharp suit, clean studio lighting, warm professional atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkPEmZgcOjQ5VJUQlSKUQqwBgxth5yj_LdSewc4ouyd3Gir86vCjyFDeyRuA3-ZH3jNMSUGow5sCE6tgoddzxUAt4mt-VdQ9q4EvdoLD9-4NeUXWTUQp2arh9cfTsCW8HCE0EeHoM0e-n80tkLX0skrUYf5IAE_dqWU5_cYl61AnRBz8oNces9l-s82fkRPn4u4I4uohXPufr01epFP5AYinEz9fWYi18It82pn3eJrgG_5tzyrreW5kpqvoUHWwgjoe5pPA1dGGaD"/>
+</div>
+<h1 class="font-['Manrope'] font-bold text-blue-900 dark:text-blue-100 text-xl font-extrabold tracking-tight">The Concierge</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full hover:bg-slate-100/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-blue-900">notifications</span>
+</button>
+</div>
+</div>
+<div class="bg-slate-200/15 dark:bg-slate-800/15 h-[1px] w-full"></div>
+</header>
+<main class="min-h-screen pt-[72px] pb-[100px] flex flex-col relative">
+<!-- Map Canvas (Asymmetric Layout) -->
+<section class="flex-grow relative h-[442px] md:h-screen w-full overflow-hidden bg-surface-container">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover grayscale-[0.5] opacity-80" data-alt="minimalist overhead map view of clean city streets with a single gold car icon moving through sleek architectural grid" data-location="London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtN_Ek4DTNap9NeyjRSPfaC1r7MYAjKz1t26R-UQkojbggojwVQKp3R4erJz-5RvWsn_2JiZBs_d6jqnDX-tG9C1jDNyszuHo2LQTZXYmeUxjd4TPxJwAlX4ABFj9fAT1nYwih5sQCoKzfEUb6evNs4SwnaFRDXgiCc2zNYvwPw5onnIIC5wky7UaO0GmUoqIj-MMfrApTDWwspnQdxIVzeSI-LYE4kuF4mYwozU6Uf7y9FohPz2WIMlvZT2fw1gRkCay8HfjuBvlo"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface/40 to-transparent pointer-events-none"></div>
+</div>
+<!-- Status Indicator Floating Badge -->
+<div class="absolute top-6 left-6 z-10">
+<div class="flex items-center gap-3 glass-panel px-5 py-3 rounded-full shadow-lg border border-white/20">
+<span class="flex h-3 w-3 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+</span>
+<span class="font-['Inter'] font-semibold text-sm tracking-wide text-primary">EN ROUTE</span>
+</div>
+</div>
+<!-- ETA Floating Panel -->
+<div class="absolute top-6 right-6 z-10">
+<div class="glass-panel p-6 rounded-xl shadow-lg border border-white/20 text-center min-w-[140px]">
+<p class="font-label text-[10px] uppercase tracking-[0.1em] text-on-surface-variant font-bold mb-1">Estimated Arrival</p>
+<h2 class="font-headline text-4xl font-extrabold text-primary tracking-tighter">04<span class="text-xl ml-1">MIN</span></h2>
+</div>
+</div>
+</section>
+<!-- Driver & Details Panel (Asymmetric Bento Style) -->
+<section class="z-20 -mt-12 px-4 md:px-12 w-full max-w-5xl mx-auto flex flex-col gap-6">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Driver Info Card -->
+<div class="md:col-span-7 bg-surface-container-lowest p-8 rounded-xl shadow-xl flex flex-col md:flex-row gap-8 items-center border border-outline-variant/10">
+<div class="relative">
+<div class="w-24 h-24 rounded-full overflow-hidden ring-4 ring-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a smiling driver in a professional uniform, natural daylight, high resolution" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8ZhHMmZbDFMVu-5ZSP7nxQj5wnC4avvUANL4I0LFfENxJyGdrok7zGiL7bhnTYcw7HOw6FMCh8fKi7HGq_kkBH7_bX5QDJbhpiwRKp_KfcpHr_oJwagMlntL4v331tk8omLz9ICVM4G9_CUMEroBcHqtBBHYG2qVCGu0fGSgmWYogBOPXY3Um93xNEBEsQXYyxNKUbz-gZWH79-2gr4hdzSOVBKqvzHRySDvOHZaz7tMSj5KAitblUonmpDveS8VTS2bft_NBCN5m"/>
+</div>
+<div class="absolute -bottom-2 right-0 bg-secondary px-2 py-1 rounded-md flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-white" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-white font-bold text-xs">4.9</span>
+</div>
+</div>
+<div class="flex-grow text-center md:text-left">
+<div class="mb-4">
+<h3 class="font-headline text-2xl font-bold text-primary">Marcus Sterling</h3>
+<p class="font-body text-on-surface-variant flex items-center justify-center md:justify-start gap-2">
+<span class="material-symbols-outlined text-lg">local_taxi</span>
+                                Executive Black Sedan • LP-492-X
+                            </p>
+</div>
+<div class="flex gap-4 justify-center md:justify-start">
+<button class="bg-tertiary text-on-tertiary px-6 py-3 rounded-md font-semibold flex items-center gap-2 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined">call</span>
+                                Call Driver
+                            </button>
+<button class="bg-surface-container-high text-primary px-6 py-3 rounded-md font-semibold active:scale-95 transition-all border border-outline-variant/10">
+                                Message
+                            </button>
+</div>
+</div>
+</div>
+<!-- Visit/Property Summary Card -->
+<div class="md:col-span-5 bg-primary p-8 rounded-xl text-on-primary shadow-xl flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label text-[10px] uppercase tracking-[0.15em] opacity-70 font-bold mb-2">Next Destination</p>
+<h4 class="font-headline text-xl font-bold mb-4">The Glass Pavilion</h4>
+<div class="space-y-3">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed-dim">location_on</span>
+<p class="text-sm opacity-90 leading-relaxed font-body">42 Kensington Garden Mews, London SW7</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed-dim">calendar_today</span>
+<p class="text-sm opacity-90 font-body">Tour starting at 11:30 AM</p>
+</div>
+</div>
+</div>
+<!-- Decorative Background Graphic -->
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[180px]">domain</span>
+</div>
+</div>
+</div>
+<!-- Transactional Actions Footer (Asymmetric Layout) -->
+<div class="flex flex-col md:flex-row justify-between items-center bg-surface-container-low p-6 rounded-xl gap-4 border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="p-3 rounded-full bg-secondary-container/30 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div>
+<p class="font-bold text-sm text-primary">Your trip is protected</p>
+<p class="text-xs text-on-surface-variant">Architecture Concierge Guarantee applied.</p>
+</div>
+</div>
+<button class="text-error font-semibold text-sm px-6 py-2 hover:bg-error-container/10 transition-colors rounded-md active:scale-95">
+                    Cancel Trip
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl shadow-[0_-8px_24px_rgba(25,28,30,0.06)] rounded-t-3xl">
+<div class="flex justify-around items-center px-4 pb-8 pt-4">
+<!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Dashboard</span>
+</a>
+<!-- Properties -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Properties</span>
+</a>
+<!-- Fleet (Active) -->
+<a class="flex flex-col items-center justify-center text-amber-700 dark:text-amber-400 font-bold scale-110 transition-transform active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_taxi</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Fleet</span>
+</a>
+<!-- Earnings -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Earnings</span>
+</a>
+</div>
+</nav>
+</body></html>
