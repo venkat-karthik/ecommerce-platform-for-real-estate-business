@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Earnings &amp; Commissions | The Concierge</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface-variant": "#434652",
+              "on-tertiary-fixed": "#2f1500",
+              "tertiary-fixed": "#ffdcc3",
+              "surface-container": "#eceef0",
+              "inverse-primary": "#aec7fb",
+              "secondary-fixed": "#85f8c4",
+              "on-surface": "#191c1e",
+              "surface-tint": "#465e8c",
+              "tertiary-fixed-dim": "#ffb77d",
+              "on-primary-fixed": "#001a40",
+              "on-error": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-tertiary-fixed-variant": "#6e3900",
+              "on-primary-fixed-variant": "#2e4673",
+              "on-secondary": "#ffffff",
+              "error": "#ba1a1a",
+              "surface-dim": "#d8dadc",
+              "surface-container-highest": "#e0e3e5",
+              "on-tertiary-container": "#ffa85e",
+              "secondary": "#006c4a",
+              "on-primary-container": "#a4bcf0",
+              "inverse-surface": "#2d3133",
+              "surface-container-high": "#e6e8ea",
+              "on-secondary-fixed": "#002114",
+              "on-secondary-fixed-variant": "#005137",
+              "background": "#f7f9fb",
+              "on-tertiary": "#ffffff",
+              "primary": "#1a3460",
+              "primary-fixed": "#d7e2ff",
+              "tertiary": "#542a00",
+              "surface-container-low": "#f2f4f6",
+              "surface-bright": "#f7f9fb",
+              "primary-fixed-dim": "#aec7fb",
+              "surface": "#f7f9fb",
+              "on-background": "#191c1e",
+              "primary-container": "#334b78",
+              "outline-variant": "#c3c6d4",
+              "secondary-fixed-dim": "#68dba9",
+              "surface-variant": "#e0e3e5",
+              "outline": "#737783",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-container": "#753d00",
+              "inverse-on-surface": "#eff1f3",
+              "on-primary": "#ffffff",
+              "secondary-container": "#82f5c1",
+              "error-container": "#ffdad6",
+              "on-secondary-container": "#00714e"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm shadow-blue-900/5">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed">
+<img alt="user profile picture" class="w-full h-full object-cover" data-alt="professional headshot of a senior executive in a dark blue suit with a clean, minimalist studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaCo4DWft6uAFlwTnClRudO6wsAbKso0WI2nvbbSOkcSDUFBCyf6w3UUc_UQwtY0UC6Br3NJZgVMbMhyw9oTiKq1e4A8585jxzuMTu6t3n81HFe87oP9QVQpCb9n5vHzrlc3KqlhGhJ5NSSKOE5EnT0_h0E-GCohva8B8iISrtzZO-zaOOpP3EAeRQZhNABMUVxepxTLFDv8u-nVMzhMUPVJGlQ7KCdFiVAkeyCY-zkTc1eC0Y--ZfgI78a3SW_QoaTdBjHl8sH_-g"/>
+</div>
+<span class="text-xl font-extrabold tracking-tight text-blue-900 dark:text-blue-100 font-headline">The Concierge</span>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 transition-colors font-medium" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-900 transition-colors font-medium" href="#">Properties</a>
+<a class="text-blue-900 dark:text-blue-100 font-bold" href="#">Earnings</a>
+</nav>
+<button class="p-2 rounded-full hover:bg-slate-100/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-blue-900 dark:text-blue-200">notifications</span>
+</button>
+</div>
+</div>
+<div class="bg-slate-200/15 dark:bg-slate-800/15 h-[1px] w-full"></div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-screen-xl mx-auto space-y-10">
+<!-- Welcome & Role Header -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<p class="text-secondary font-semibold label-sm uppercase tracking-widest mb-2">Senior Partner Access</p>
+<h1 class="text-4xl font-extrabold text-primary tracking-tight">Commission Overview</h1>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-xl bg-surface-container-lowest text-primary font-semibold shadow-sm hover:bg-surface-container-high transition-all active:scale-95">
+                    Download Ledger
+                </button>
+<button class="px-5 py-2.5 rounded-xl bg-tertiary text-on-tertiary font-semibold shadow-sm hover:opacity-90 transition-all active:scale-95">
+                    View Team Stats
+                </button>
+</div>
+</section>
+<!-- Bento Grid: Key Metrics -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Total Individual -->
+<div class="md:col-span-1 p-8 rounded-full bg-surface-container-lowest flex flex-col justify-between min-h-[220px]">
+<div>
+<span class="material-symbols-outlined text-primary mb-4" style="font-size: 32px;">account_balance_wallet</span>
+<h3 class="text-on-surface-variant font-medium">Individual Earnings</h3>
+</div>
+<div>
+<p class="text-4xl font-extrabold text-primary tracking-tighter">$142,850.00</p>
+<p class="text-secondary flex items-center gap-1 font-semibold text-sm mt-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12.5% this month
+                    </p>
+</div>
+</div>
+<!-- Team Commissions -->
+<div class="md:col-span-2 p-8 rounded-full bg-primary text-on-primary flex flex-col md:flex-row items-center justify-between gap-8 bg-gradient-to-br from-primary to-primary-container">
+<div class="space-y-4 text-center md:text-left">
+<div>
+<h3 class="opacity-80 font-medium">Total Team Commission</h3>
+<p class="text-5xl font-extrabold tracking-tighter text-white mt-1">$684,200.00</p>
+</div>
+<div class="flex flex-wrap gap-4 justify-center md:justify-start">
+<div class="bg-white/10 px-4 py-2 rounded-lg backdrop-blur-md">
+<p class="text-xs opacity-70">Active Agents</p>
+<p class="font-bold">12 Representatives</p>
+</div>
+<div class="bg-white/10 px-4 py-2 rounded-lg backdrop-blur-md">
+<p class="text-xs opacity-70">Pending Payouts</p>
+<p class="font-bold">$42,150.00</p>
+</div>
+</div>
+</div>
+<div class="hidden lg:block w-48 h-32 relative">
+<!-- Abstract Visualization of Growth -->
+<div class="absolute bottom-0 left-0 w-8 h-12 bg-secondary-fixed opacity-40 rounded-t-md"></div>
+<div class="absolute bottom-0 left-10 w-8 h-20 bg-secondary-fixed opacity-60 rounded-t-md"></div>
+<div class="absolute bottom-0 left-20 w-8 h-28 bg-secondary-fixed opacity-80 rounded-t-md"></div>
+<div class="absolute bottom-0 left-30 w-8 h-24 bg-secondary-fixed rounded-t-md"></div>
+</div>
+</div>
+</section>
+<!-- Performance & Trends -->
+<section class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+<!-- Chart Placeholder (40%) -->
+<div class="lg:col-span-2 bg-surface-container-low p-8 rounded-full flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<h3 class="text-xl font-bold text-primary">Performance Trend</h3>
+<select class="bg-transparent border-none text-sm font-semibold text-on-surface-variant focus:ring-0">
+<option>Last 6 Months</option>
+<option>Last Year</option>
+</select>
+</div>
+<div class="flex-grow flex items-end justify-between gap-2 min-h-[200px] px-2">
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/20 w-full h-32 rounded-t-lg transition-all hover:bg-primary/40 cursor-pointer"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Jan</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/20 w-full h-24 rounded-t-lg transition-all hover:bg-primary/40 cursor-pointer"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Feb</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/40 w-full h-40 rounded-t-lg transition-all hover:bg-primary/60 cursor-pointer"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Mar</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/30 w-full h-36 rounded-t-lg transition-all hover:bg-primary/50 cursor-pointer"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Apr</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-tertiary w-full h-48 rounded-t-lg transition-all hover:bg-tertiary/80 cursor-pointer relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-background text-white text-[10px] px-2 py-1 rounded shadow-lg">PEAK</div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">May</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="bg-primary/10 w-full h-20 rounded-t-lg transition-all hover:bg-primary/40 cursor-pointer"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Jun</span>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">verified</span>
+</div>
+<p class="text-sm text-on-surface-variant">Team efficiency increased by <strong>8%</strong> compared to Q1.</p>
+</div>
+</div>
+<!-- Recent Sales Ledger (60%) -->
+<div class="lg:col-span-3 bg-surface-container-low p-8 rounded-full flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<h3 class="text-xl font-bold text-primary">Recent Sales Ledger</h3>
+<button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+                        Filter by Agent <span class="material-symbols-outlined text-sm">filter_list</span>
+</button>
+</div>
+<div class="space-y-1">
+<!-- Table Header -->
+<div class="grid grid-cols-12 px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant opacity-60">
+<div class="col-span-5">Property &amp; Agent</div>
+<div class="col-span-3 text-right">Sale Price</div>
+<div class="col-span-4 text-right">Commission</div>
+</div>
+<!-- Row 1 -->
+<div class="grid grid-cols-12 items-center px-4 py-4 rounded-xl bg-surface-container-lowest hover:bg-white transition-colors cursor-pointer group shadow-sm shadow-black/[0.02]">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="ultra-modern luxury villa with floor-to-ceiling glass windows and white architectural lines at twilight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAczxxKjlTdmdLi0UQwt_PAuzL92s5u72zozNvIHena7dU_U0cUkM6uz8yNTh9BFaoXpHjQ-HEoSjBDJcHcEgOfmtRxRUhQM3BMHQWv08GfX6c6LO5ui-A2genkDrUYpOplfVnzFv5bWDN3XmkB-ulpe41AoQYtMF-rG7Pz6qRIFQOQZr8pbHvx6lMj8-qQBkMeDZgvrbh6Rj4O-NJSDkiTcYu_LYpExifoxyiUpl5c23Gd4QrQCyMIO5GD0yQLjUsgM3kprdCueAka"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary truncate">Bel-Air Crest Estates</p>
+<p class="text-xs text-on-surface-variant">Agent: Julian Thorne</p>
+</div>
+</div>
+<div class="col-span-3 text-right">
+<p class="text-sm font-medium">$4,250,000</p>
+</div>
+<div class="col-span-4 text-right">
+<p class="text-sm font-extrabold text-secondary">+$106,250.00</p>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 items-center px-4 py-4 rounded-xl hover:bg-white transition-colors cursor-pointer group">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="sun-drenched modern penthouse living room with panoramic city view and high-end marble floors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDX5uM39MUb-QFADwvnE1Pcfu0ektN__IAftvQQQjWbpUbHXYg1tDzyl1iF9__QO1OedRzq2-zza_zmFx5VdYq_cWvAotQyFgtPO0xUT1i0-Wmcr-taPS8nEbxbLaD1kug4fRP7phBUgDZnY2ByL-XuSVZ9UXQT8mpOarSuq8iktY0bTVNvOKF9Fd-yfJA5WiGqMeU81wRpdH1mAp05G6G8DwjQOoSMwNKrKSdUV8maM1Vw86E6of8MxJvOS_eLzFgSokcjPfP4V2x"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary truncate">The Onyx Penthouse</p>
+<p class="text-xs text-on-surface-variant">Agent: Marcus Chen</p>
+</div>
+</div>
+<div class="col-span-3 text-right">
+<p class="text-sm font-medium">$1,890,000</p>
+</div>
+<div class="col-span-4 text-right">
+<p class="text-sm font-extrabold text-secondary">+$47,250.00</p>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 items-center px-4 py-4 rounded-xl bg-surface-container-lowest hover:bg-white transition-colors cursor-pointer group shadow-sm shadow-black/[0.02]">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="contemporary minimalist lakefront house with dark wood cladding and infinity pool reflecting the sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-S90XOKDRfy2t2veSQfe8KcfbzCevN6ZIO_JkfkPf-gzVCOim7a5Abald5KFKD0YyP0gtM_5D7IbivEE-EAnrwCXQ6ZoaNWQJU6A1cfrw1ZY69hEYPFhLkid7baOcbiGMzWLWGBuxuj106iAIPRreq_-DSHiS1YZm-4A-3uNabQqP_fMVQm2RklCqLv1qXoqW4W6k-lf92xjQT0yWo9d9e4S4ISV3T4LBNiOpnaCyrL-kui98BDvHsBIlaaGl0rOT3g_P-HIGjkGs"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary truncate">Lakefront Sanctuary</p>
+<p class="text-xs text-on-surface-variant">Agent: Elena Rodriguez</p>
+</div>
+</div>
+<div class="col-span-3 text-right">
+<p class="text-sm font-medium">$3,100,000</p>
+</div>
+<div class="col-span-4 text-right">
+<p class="text-sm font-extrabold text-secondary">+$77,500.00</p>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-12 items-center px-4 py-4 rounded-xl hover:bg-white transition-colors cursor-pointer group">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="elegant traditional brick mansion with grand white pillars and perfectly manicured lawn" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsuZm7QqRo5mbwADOBWHWhQhIQP8j9qQmTMgvc7DWZsL6yhTkSRBzhzHw9unVqX-iYNAD6RdTvx0N-LcFhiAd84ItpTCjqW3vNQMq8HCt9GnlRxTnhv9_0yCZK7J63d_derUxl1VknFHb_y6ibrsI2xF3tOKLiWwnglV9TwGfhiklCe6vgzyj29FOgpGpz1MwgIqwh4y5VBO613LeGOgp7keEi9ylvRg4lbVpKavk01X5q59cCZZQ9HqvXDurMj8RlCbEz87uZAvD2"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary truncate">Heritage Manor</p>
+<p class="text-xs text-on-surface-variant">Agent: Julian Thorne</p>
+</div>
+</div>
+<div class="col-span-3 text-right">
+<p class="text-sm font-medium">$2,400,000</p>
+</div>
+<div class="col-span-4 text-right">
+<p class="text-sm font-extrabold text-secondary">+$60,000.00</p>
+</div>
+</div>
+</div>
+<button class="w-full py-4 border border-dashed border-outline-variant rounded-xl text-primary font-bold hover:bg-surface-container transition-colors">
+                    Load Full Statement
+                </button>
+</div>
+</section>
+<!-- Hierarchy / Top Performers Section -->
+<section class="bg-surface-container-lowest p-8 rounded-full border border-outline-variant/15">
+<h3 class="text-2xl font-extrabold text-primary mb-8">Agent Performance Ranking</h3>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<!-- Performer 1 -->
+<div class="flex flex-col items-center text-center space-y-3">
+<div class="relative">
+<div class="w-20 h-20 rounded-full border-4 border-tertiary p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="headshot of a confident young man in a grey suit, smiling, soft bokeh city street background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiRAcFgOKrl_yY8cOBJKrnDap9_308mFTGisLaFfY8PIyJB5bSGG-MDeoO1ulTYVoV0clpkLLJZ_c0jA9zKZ3HWQhqKC2kgGpKx4OTEKuNoxTaV3KnuVuSHNXy09HcNWIsinLsglTrBgso8qs0I9vQEpUZuqEfQsz8ve8q7ucaEeCGa9z20bKxW0KIzEpqpcN_VPTcJLPvWBkfu9EtiCTzbGLWyqEdwGyWy8hrUsJkrsj7Myr_sTH9lQM3BKGbkwEZ7LYfCdZUSYjX"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-tertiary text-on-tertiary text-[10px] font-black px-2 py-0.5 rounded-full shadow-lg">1st</div>
+</div>
+<div>
+<p class="font-bold text-primary">Julian Thorne</p>
+<p class="text-xs text-on-surface-variant font-medium">Senior Associate</p>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 mt-2">
+<div class="bg-tertiary h-2 rounded-full" style="width: 95%;"></div>
+</div>
+<p class="text-sm font-extrabold text-primary">$166,250</p>
+</div>
+<!-- Performer 2 -->
+<div class="flex flex-col items-center text-center space-y-3">
+<div class="relative">
+<div class="w-20 h-20 rounded-full border-4 border-slate-200 p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="professional headshot of a woman with glasses, confident expression, minimalist light grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjb-9iui9fhvO663nRWogAFiRkQ_7RAWcsQBR5FYXVFKeyZYCyK6ebIZjLv1sBWNW9kkdADZMVTE3OlnI01sxPNZ3TsU9aN24dRHDuvkbHkT7S_VJQhfnXNJbVn5VAQkRoI3X-guCULAR1Lj7Ou40gyU3aScEiwUcihVuXwPp9gfhSiv4EWVvQyEGUpLF0k7z7aDfD0h3o6kPONS8FmpEAZILN0gKsg46CN4z6ofYsrA2GPwn2B8Fu94uAKR4WuW0Jo0br_mCNwtyZ"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-slate-400 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-lg">2nd</div>
+</div>
+<div>
+<p class="font-bold text-primary">Elena Rodriguez</p>
+<p class="text-xs text-on-surface-variant font-medium">Regional Partner</p>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 mt-2">
+<div class="bg-primary-container h-2 rounded-full" style="width: 82%;"></div>
+</div>
+<p class="text-sm font-extrabold text-primary">$77,500</p>
+</div>
+<!-- Performer 3 -->
+<div class="flex flex-col items-center text-center space-y-3">
+<div class="relative">
+<div class="w-20 h-20 rounded-full border-4 border-slate-200 p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="portrait of a man in a crisp white shirt with dark hair, warm lighting, architectural interior background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8g0pmfPHVNUJTwLlCNecVwx69Sr-zSAh_9OEMGR8RLWDIGyU3BFKnqpiFzccc5CSxEgvh3jkRyZ48L5IEV1l_4UUSB2AZYC9RPnmTX2N8kqpXzBi5UQOACDooTG_5NK4n9Lo2fSteBS9w5xRPqNz3oe4CO6JylpGvEzdt2TknGsAiLI3mTRBulHXHT1iX9ASoJRbmZZb6VfnASFbDe0VTWAU-CpFxgD7C1bxTYiY-aCu0p1Ob8PIiZLUfAuKD4z3LSdqKpphRHs-4"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-amber-700 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-lg">3rd</div>
+</div>
+<div>
+<p class="font-bold text-primary">Marcus Chen</p>
+<p class="text-xs text-on-surface-variant font-medium">Associate</p>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 mt-2">
+<div class="bg-primary-container h-2 rounded-full" style="width: 70%;"></div>
+</div>
+<p class="text-sm font-extrabold text-primary">$47,250</p>
+</div>
+<!-- Add Agent Invitation -->
+<div class="flex flex-col items-center justify-center border-2 border-dashed border-outline-variant/30 rounded-full p-4 group cursor-pointer hover:border-primary transition-colors">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<p class="mt-2 text-xs font-bold text-on-surface-variant group-hover:text-primary">Expand Team</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-8 pt-4 bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl shadow-[0_-8px_24px_rgba(25,28,30,0.06)] rounded-t-3xl z-50">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Properties</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">local_taxi</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Fleet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-amber-700 dark:text-amber-400 font-bold scale-110 transition-transform active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Earnings</span>
+</a>
+</nav>
+<!-- Navigation Drawer (Initially Hidden on desktop but defined for shell logic) -->
+<div class="hidden lg:flex fixed left-0 top-0 h-full flex flex-col z-[60] bg-slate-50 dark:bg-slate-900 h-full w-80 rounded-r-2xl shadow-2xl shadow-blue-900/20 transform -translate-x-full transition-transform duration-300">
+<div class="p-8">
+<div class="flex items-center gap-4 mb-10">
+<div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white">architecture</span>
+</div>
+<div>
+<h2 class="font-black text-blue-900 font-headline leading-none">Architectural</h2>
+<p class="text-xs font-bold text-amber-600 uppercase tracking-tighter">Concierge</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-4 px-6 py-3 rounded-xl hover:bg-slate-200/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-medium text-blue-900">Profile Settings</span>
+</div>
+<div class="flex items-center gap-4 px-6 py-3 rounded-xl hover:bg-slate-200/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined">history</span>
+<span class="font-medium text-blue-900">Booking History</span>
+</div>
+<div class="flex items-center gap-4 px-6 py-3 rounded-xl hover:bg-slate-200/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined">settings_remote</span>
+<span class="font-medium text-blue-900">Fleet Management</span>
+</div>
+<div class="flex items-center gap-4 px-6 py-3 rounded-xl bg-blue-50 text-blue-900 border-l-4 border-amber-600 transition-all cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-bold">Commission Structure</span>
+</div>
+<div class="flex items-center gap-4 px-6 py-3 rounded-xl hover:bg-slate-200/50 transition-all cursor-pointer">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-medium text-blue-900">Help Center</span>
+</div>
+</div>
+</div>
+<div class="mt-auto p-8 border-t border-slate-200/50">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Agent Profile Avatar" class="w-full h-full object-cover" data-alt="professional profile headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXFU33HFHU6LVYx_hLu0HBMUO8Tj6BpDRY-wKf2VEVni-xsJYFApGLsEjAEXUokjZBVffrNzHL2AuH0MPjqopzzome7dbjP3hHHWhTishpEjoe_RNVZJTSHMBmkTzxrUPOhJdOjZ3ThThQn5PV92ldyNgyexDxEssvXOqjnkjLDhAnweyrGLjfRHf7Arw1qsoPEZPwBE9K4eDz5xQo3L8RXPn71Z5l8bAeOvI104iU1IKrp04DpnfHUF1mPkG7XYUmf2rdxud8z76e"/>
+</div>
+<div>
+<p class="text-sm font-bold text-blue-900">Architectural Concierge</p>
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Admin Access</p>
+</div>
+</div>
+</div>
+</div>
+</body></html>
