@@ -703,7 +703,7 @@ function go(page, sidebarEl) {
 
   // map tooltip
   const tip = document.getElementById('map-tooltip');
-  if (tip) tip.style.display = page === 'dashboard' ? '' : 'none';
+  if (tip) { tip.style.display = page === 'dashboard' ? 'flex' : 'none'; }
 
   window.scrollTo({top:0,behavior:'smooth'});
   return false;
